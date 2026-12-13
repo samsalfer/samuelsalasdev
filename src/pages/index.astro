@@ -1,0 +1,111 @@
+---
+// Home mínima: identidad + JSON-LD. Edita estas constantes; el resto se genera.
+const name = 'Samuel Salas Fernández';
+const alias = 'Samu Salas';
+const title = 'Samuel Salas Fernández · Tecnología para investigación clínica';
+const description =
+  'Ingeniero de software especializado en tecnología para investigación clínica: seguimiento digital de pacientes, PROMs, datos de salud e IA privada.';
+const url = 'https://samuelsalas.dev/';
+const linkedin = 'https://www.linkedin.com/in/samuelsalasf/'; // REVISAR: confirma tu URL exacta
+const email = 'info@samuelsalas.dev';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${url}#person`,
+      name,
+      alternateName: alias,
+      url,
+      email: `mailto:${email}`,
+      jobTitle: 'Ingeniero de software en salud digital',
+      knowsAbout: [
+        'Investigación clínica',
+        'Patient-reported outcomes (PROMs)',
+        'Seguimiento digital de pacientes',
+        'Datos de salud',
+        'OMOP CDM',
+        'Análisis federado',
+        'Espacio Europeo de Datos Sanitarios (EHDS)',
+        'IA privada en sanidad',
+      ],
+      sameAs: [linkedin],
+    },
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${url}#service`,
+      name: `${name} · Tecnología para investigación clínica`,
+      url,
+      founder: { '@id': `${url}#person` },
+      areaServed: 'ES',
+      inLanguage: 'es',
+      serviceType: [
+        'Desarrollo de apps de seguimiento para estudios clínicos',
+        'Recogida e integración de PROMs',
+        'IA privada y local para sanidad',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${url}#website`,
+      url,
+      name,
+      inLanguage: 'es',
+      publisher: { '@id': `${url}#person` },
+    },
+  ],
+};
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:locale" content="es_ES" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <style>
+      :root { --bg:#f7faf9; --fg:#12201f; --muted:#4f6361; --accent:#0f6b63; }
+      @media (prefers-color-scheme: dark) {
+        :root { --bg:#0e1716; --fg:#e6efed; --muted:#9db1ae; --accent:#5cc8b8; }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100vh; display: grid; place-items: center;
+        background: var(--bg); color: var(--fg);
+        font: 18px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      main { max-width: 640px; padding: 3rem 1.5rem; }
+      h1 { font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.1; margin: 0 0 .5rem; letter-spacing: -.02em; }
+      .tag { color: var(--accent); font-weight: 600; margin: 0 0 1.5rem; }
+      p { color: var(--muted); margin: 0 0 1rem; }
+      nav { display: flex; gap: 1.25rem; flex-wrap: wrap; margin-top: 2rem; }
+      a { color: var(--accent); font-weight: 600; text-decoration: none; border-bottom: 2px solid transparent; }
+      a:hover, a:focus-visible { border-color: currentColor; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>{name}</h1>
+      <p class="tag">Tecnología para investigación clínica</p>
+      <p>
+        Ingeniero de software. Desarrollo la capa técnica de estudios clínicos:
+        seguimiento digital de pacientes, recogida de PROMs e integración de datos de salud.
+        También implanto IA privada, que funciona sin sacar los datos de tu organización.
+      </p>
+      <p>Web completa en preparación.</p>
+      <nav>
+        <a href={linkedin} rel="me">LinkedIn</a>
+        <a href={`mailto:${email}`}>{email}</a>
+      </nav>
+    </main>
+  </body>
+</html>
