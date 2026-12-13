@@ -1,17 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import Sidebar from '../components/Sidebar.astro';
-import PostCard from '../components/PostCard.astro';
 import {
-  site, profile, experience, education, projects, skills, honors, sortedPosts, personLd, slugify,
+  site, profile, experience, education, projects, skills, honors, personLd, slugify,
 } from '../data/profile';
 
 const title = `${profile.name} · ${profile.headline}`;
 const description =
   'Ingeniero de software en Sevilla. Productos digitales para salud e investigación clínica: seguimiento de pacientes, ePROs, espacios de datos e IA local y privada.';
 
-const featured = sortedPosts.filter((p) => p.featured);
-const recent = sortedPosts.filter((p) => p.date).slice(0, 4);
 const products = projects.filter((p) => p.kind === 'producto');
 const research = projects.filter((p) => p.kind === 'investigación');
 
@@ -24,9 +21,7 @@ const jsonLd = {
       url: site.url,
       name: title,
       inLanguage: 'es',
-      mainEntity: { '@id': `${site.url}#person` },
-      hasPart: sortedPosts.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: `${site.url}publicaciones/${p.slug}/` })),
-    },
+      mainEntity: { '@id': `${site.url}#person` },    },
     personLd,
     {
       '@type': 'ProfessionalService',
@@ -88,27 +83,6 @@ const jsonLd = {
       <section class="card" id="acerca" aria-labelledby="h-acerca">
         <h2 id="h-acerca">Acerca de</h2>
         {profile.about.map((p) => <p>{p}</p>)}
-        <p class="muted small">
-          En corto: <strong>{profile.name}</strong> ({profile.alias}) es ingeniero de software en Sevilla
-          con más de 9 años construyendo software para un hospital público: apps de seguimiento de pacientes y ePROs
-          para estudios clínicos, espacios de datos sanitarios federados e IA que corre en local sin sacar los datos
-          del hospital.
-        </p>
-      </section>
-
-      <!-- Destacado -->
-      <section class="card" id="destacado" aria-labelledby="h-dest">
-        <h2 id="h-dest">Destacado</h2>
-        <div class="grid2">{featured.map((post) => <PostCard post={post} compact />)}</div>
-      </section>
-
-      <!-- Actividad -->
-      <section class="card" id="actividad" aria-labelledby="h-act">
-        <div class="head">
-          <h2 id="h-act">Actividad</h2>
-          <a class="small" href="/publicaciones/">Ver todas las publicaciones →</a>
-        </div>
-        <div class="list">{recent.map((post) => <PostCard post={post} />)}</div>
       </section>
 
       <!-- Experiencia -->

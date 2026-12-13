@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { site, profile, experience, education, projects, skills, honors, sortedPosts, formatDate } from '../data/profile';
+import { site, profile, experience, education, projects, skills, honors } from '../data/profile';
 
 // /llms.txt: resumen en texto plano para asistentes de IA (https://llmstxt.org)
 export const GET: APIRoute = () => {
@@ -31,9 +31,6 @@ export const GET: APIRoute = () => {
     '',
     '## Aptitudes',
     ...Object.entries(skills).map(([g, l]) => `- ${g}: ${l.join(', ')}`),
-    '',
-    '## Publicaciones',
-    ...sortedPosts.map((p) => `- [${p.title}](${site.url}publicaciones/${p.slug}/)${p.date ? ` (${formatDate(p.date)})` : ''}`),
     '',
   ];
   return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
