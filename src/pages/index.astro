@@ -1,111 +1,237 @@
 ---
-// Home mínima: identidad + JSON-LD. Edita estas constantes; el resto se genera.
-const name = 'Samuel Salas Fernández';
-const alias = 'Samu Salas';
-const tagline = 'Ingeniero de software | Creo productos digitales · HealthTech · IA';
-const title = `${name} · ${tagline}`;
+import Base from '../layouts/Base.astro';
+import Sidebar from '../components/Sidebar.astro';
+import PostCard from '../components/PostCard.astro';
+import {
+  site, profile, experience, education, projects, skills, honors, sortedPosts, personLd, slugify,
+} from '../data/profile';
+
+const title = `${profile.name} · ${profile.headline}`;
 const description =
-  'Ingeniero de software. Creo productos digitales en salud (HealthTech) e inteligencia artificial.';
-const url = 'https://samuelsalas.dev/';
-const linkedin = 'https://www.linkedin.com/in/samuelsalasf/'; // REVISAR: confirma tu URL exacta
-const email = 'info@samuelsalas.dev';
+  'Ingeniero de software en Sevilla. Productos digitales para salud e investigación clínica: seguimiento de pacientes, ePROs, espacios de datos e IA local y privada.';
+
+const featured = sortedPosts.filter((p) => p.featured);
+const recent = sortedPosts.filter((p) => p.date).slice(0, 4);
+const products = projects.filter((p) => p.kind === 'producto');
+const research = projects.filter((p) => p.kind === 'investigación');
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'Person',
-      '@id': `${url}#person`,
-      name,
-      alternateName: alias,
-      url,
-      email: `mailto:${email}`,
-      jobTitle: 'Ingeniero de software',
-      knowsAbout: [
-        'Investigación clínica',
-        'Patient-reported outcomes (PROMs)',
-        'Seguimiento digital de pacientes',
-        'Datos de salud',
-        'OMOP CDM',
-        'Análisis federado',
-        'Espacio Europeo de Datos Sanitarios (EHDS)',
-        'IA privada en sanidad',
-      ],
-      sameAs: [linkedin],
+      '@type': 'ProfilePage',
+      '@id': `${site.url}#profile`,
+      url: site.url,
+      name: title,
+      inLanguage: 'es',
+      mainEntity: { '@id': `${site.url}#person` },
+      hasPart: sortedPosts.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: `${site.url}publicaciones/${p.slug}/` })),
     },
+    personLd,
     {
       '@type': 'ProfessionalService',
-      '@id': `${url}#service`,
-      name: `${name} · HealthTech e IA`,
-      url,
-      founder: { '@id': `${url}#person` },
+      '@id': `${site.url}#service`,
+      name: `${profile.name} · HealthTech e IA`,
+      url: site.url,
+      founder: { '@id': `${site.url}#person` },
       areaServed: 'ES',
       inLanguage: 'es',
       serviceType: [
-        'Desarrollo de productos digitales',
-        'Software para salud (HealthTech)',
-        'Inteligencia artificial aplicada',
+        'Apps de seguimiento de pacientes y ePROs para estudios clínicos',
+        'IA privada y local en entornos sanitarios',
+        'Desarrollo de productos digitales de salud',
       ],
     },
     {
       '@type': 'WebSite',
-      '@id': `${url}#website`,
-      url,
-      name,
+      '@id': `${site.url}#website`,
+      url: site.url,
+      name: profile.name,
       inLanguage: 'es',
-      publisher: { '@id': `${url}#person` },
+      publisher: { '@id': `${site.url}#person` },
     },
   ],
 };
 ---
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={url} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={url} />
-    <meta property="og:locale" content="es_ES" />
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-    <style>
-      :root { --bg:#f7faf9; --fg:#12201f; --muted:#4f6361; --accent:#0f6b63; }
-      @media (prefers-color-scheme: dark) {
-        :root { --bg:#0e1716; --fg:#e6efed; --muted:#9db1ae; --accent:#5cc8b8; }
-      }
-      * { box-sizing: border-box; }
-      body {
-        margin: 0; min-height: 100vh; display: grid; place-items: center;
-        background: var(--bg); color: var(--fg);
-        font: 18px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
-      }
-      main { max-width: 640px; padding: 3rem 1.5rem; }
-      h1 { font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.1; margin: 0 0 .5rem; letter-spacing: -.02em; }
-      .tag { color: var(--accent); font-weight: 600; margin: 0 0 1.5rem; }
-      p { color: var(--muted); margin: 0 0 1rem; }
-      nav { display: flex; gap: 1.25rem; flex-wrap: wrap; margin-top: 2rem; }
-      a { color: var(--accent); font-weight: 600; text-decoration: none; border-bottom: 2px solid transparent; }
-      a:hover, a:focus-visible { border-color: currentColor; }
-    </style>
-  </head>
-  <body>
-    <main>
-      <h1>{name}</h1>
-      <p class="tag">{tagline}</p>
-      <p>
-        Ingeniero de software. Creo productos digitales en el sector salud
-        y aplico inteligencia artificial donde aporta valor real.
-      </p>
-      <p>Web completa en preparación.</p>
-      <nav>
-        <a href={linkedin} rel="me">LinkedIn</a>
-        <a href={`mailto:${email}`}>{email}</a>
-      </nav>
+<Base title={title} description={description} jsonLd={jsonLd}>
+  <div class="wrap">
+    <main class="col">
+      <!-- Tarjeta superior -->
+      <section class="card top" aria-labelledby="nombre">
+        <div class="cover" aria-hidden="true">
+          <svg viewBox="0 0 800 160" preserveAspectRatio="none">
+            <path d="M0 95 H260 l18 -40 l22 80 l20 -110 l18 70 H520 l14 -22 l14 22 H800" />
+          </svg>
+          <span class="code">&gt;_ salud · datos · IA</span>
+        </div>
+        <div class="id">
+          {profile.avatar
+            ? <img class="avatar" src={profile.avatar} alt={profile.name} width="152" height="152" />
+            : <span class="avatar">{profile.initials}</span>}
+          <h1 id="nombre">{profile.name}</h1>
+          <p class="headline">{profile.headline}</p>
+          <p class="muted small">
+            {profile.location} · <a href="#contacto">Información de contacto</a>
+          </p>
+          <p class="orgs small">
+            <span>🏥 {profile.current}</span>
+            <span>🎓 {profile.education}</span>
+          </p>
+          <div class="actions">
+            <a class="btn primary" href={`mailto:${site.email}`}>Contactar</a>
+            <a class="btn ghost" href={site.linkedin} rel="me">Ver en LinkedIn</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Acerca de: primer párrafo = respuesta directa para buscadores e IA -->
+      <section class="card" id="acerca" aria-labelledby="h-acerca">
+        <h2 id="h-acerca">Acerca de</h2>
+        {profile.about.map((p) => <p>{p}</p>)}
+        <p class="muted small">
+          En corto: <strong>{profile.name}</strong> ({profile.alias}) es ingeniero de software en Sevilla
+          con más de 9 años construyendo software para un hospital público: apps de seguimiento de pacientes y ePROs
+          para estudios clínicos, espacios de datos sanitarios federados e IA que corre en local sin sacar los datos
+          del hospital.
+        </p>
+      </section>
+
+      <!-- Destacado -->
+      <section class="card" id="destacado" aria-labelledby="h-dest">
+        <h2 id="h-dest">Destacado</h2>
+        <div class="grid2">{featured.map((post) => <PostCard post={post} compact />)}</div>
+      </section>
+
+      <!-- Actividad -->
+      <section class="card" id="actividad" aria-labelledby="h-act">
+        <div class="head">
+          <h2 id="h-act">Actividad</h2>
+          <a class="small" href="/publicaciones/">Ver todas las publicaciones →</a>
+        </div>
+        <div class="list">{recent.map((post) => <PostCard post={post} />)}</div>
+      </section>
+
+      <!-- Experiencia -->
+      <section class="card" id="experiencia" aria-labelledby="h-exp">
+        <h2 id="h-exp">Experiencia</h2>
+        <ol class="timeline">
+          {experience.map((e) => (
+            <li>
+              <span class="dot" aria-hidden="true">{e.org.slice(0, 1)}</span>
+              <div>
+                <h3>{e.role}</h3>
+                <p class="small">{e.org}{e.type && ` · ${e.type}`}</p>
+                <p class="muted small">{e.start} – {e.end} · {e.duration}{e.location && ` · ${e.location}`}</p>
+                {e.description && <ul class="desc">{e.description.map((d) => <li>{d}</li>)}</ul>}
+                {e.skills.length > 0 && <p class="small"><strong>Aptitudes:</strong> {e.skills.join(' · ')}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <!-- Proyectos -->
+      <section class="card" id="proyectos" aria-labelledby="h-proy">
+        <h2 id="h-proy">Proyectos</h2>
+        <h3 class="sub">Productos que he construido</h3>
+        <div class="grid2">
+          {products.map((p) => (
+            <article class="proj" id={slugify(p.name)}>
+              <h4>{p.name}</h4>
+              <p class="small muted">{p.summary}</p>
+              <ul class="chips">{p.tags.map((t) => <li>{t}</li>)}</ul>
+            </article>
+          ))}
+        </div>
+        <h3 class="sub">Proyectos de investigación en los que participo</h3>
+        <ul class="research">
+          {research.map((p) => (
+            <li id={slugify(p.name)}>
+              <div>
+                <strong>{p.link ? <a href={p.link} rel="noopener">{p.name}</a> : p.name}</strong>
+                <span class="role small">{p.role}</span>
+              </div>
+              <p class="small muted">{p.summary}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- Educación -->
+      <section class="card" id="educacion" aria-labelledby="h-edu">
+        <h2 id="h-edu">Educación</h2>
+        <ol class="timeline">
+          {education.map((e) => (
+            <li>
+              <span class="dot" aria-hidden="true">🎓</span>
+              <div>
+                <h3>{e.school}</h3>
+                <p class="small">{e.degree}</p>
+                <p class="muted small">{e.years}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <!-- Reconocimientos -->
+      <section class="card" id="reconocimientos" aria-labelledby="h-rec">
+        <h2 id="h-rec">Reconocimientos y publicaciones</h2>
+        <ul class="plain">
+          {honors.map((h) => <li><strong>{h.title}</strong><br /><span class="muted small">{h.detail}</span></li>)}
+        </ul>
+      </section>
+
+      <!-- Aptitudes -->
+      <section class="card" id="aptitudes" aria-labelledby="h-apt">
+        <h2 id="h-apt">Aptitudes</h2>
+        {Object.entries(skills).map(([group, list]) => (
+          <div class="skillgroup">
+            <h3 class="sub">{group}</h3>
+            <ul class="chips">{list.map((s) => <li>{s}</li>)}</ul>
+          </div>
+        ))}
+      </section>
     </main>
-  </body>
-</html>
+
+    <Sidebar />
+  </div>
+</Base>
+
+<style>
+  .top { padding: 0; overflow: hidden; }
+  .cover { position: relative; height: 150px; background: linear-gradient(120deg, #0f3d3e, #0f6b63 55%, #12a594); }
+  .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cover path { fill: none; stroke: rgba(255,255,255,.35); stroke-width: 3; vector-effect: non-scaling-stroke; }
+  .code { position: absolute; right: 1.25rem; bottom: .8rem; color: rgba(255,255,255,.85); font: 600 .9rem ui-monospace, Consolas, monospace; }
+  .id { padding: 0 1.5rem 1.4rem; }
+  .avatar { position: relative; z-index: 1; display: grid; place-items: center; width: 132px; height: 132px; margin-top: -72px; border-radius: 50%; border: 4px solid var(--card); background: #0f3d3e; color: #e8f3f1; font-size: 2.6rem; font-weight: 800; object-fit: cover; }
+  h1 { font-size: 1.6rem; margin-top: .6rem; }
+  .headline { margin: .25rem 0 .35rem; font-size: 1.05rem; }
+  .orgs { display: flex; gap: 1rem; flex-wrap: wrap; margin: .5rem 0 0; font-weight: 600; }
+  .actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1rem; }
+  .card p { margin: 0 0 .75rem; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: .9rem; }
+  .head h2 { font-size: 1.2rem; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .75rem; }
+  .list { display: grid; gap: .75rem; }
+  .timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
+  .timeline > li { display: grid; grid-template-columns: 48px 1fr; gap: .9rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--line); }
+  .timeline > li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .timeline h3 { font-size: 1rem; }
+  .timeline p { margin: .1rem 0; }
+  .dot { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 8px; background: var(--chip); color: var(--accent); font-weight: 800; }
+  .desc { margin: .5rem 0; padding-left: 1.1rem; font-size: .92rem; }
+  .desc li { margin: .2rem 0; }
+  .sub { font-size: .95rem; margin: 1rem 0 .6rem; color: var(--muted); }
+  .sub:first-of-type { margin-top: 0; }
+  .proj { border: 1px solid var(--line); border-radius: 10px; padding: .9rem; display: grid; gap: .4rem; align-content: start; }
+  .proj h4 { margin: 0; font-size: 1rem; }
+  .proj p { margin: 0; }
+  .research { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
+  .research li div { display: flex; gap: .6rem; align-items: baseline; flex-wrap: wrap; }
+  .research p { margin: .1rem 0 0; }
+  .role { color: var(--accent); font-weight: 600; }
+  .plain { list-style: none; padding: 0; margin: 0; display: grid; gap: .8rem; }
+  .skillgroup + .skillgroup { margin-top: .4rem; }
+</style>

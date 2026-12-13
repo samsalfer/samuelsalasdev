@@ -1,0 +1,38 @@
+---
+import { site, profile } from '../data/profile';
+---
+<aside class="col" id="contacto">
+  <section class="card cta">
+    <h2>¿Hablamos?</h2>
+    <p class="muted small">
+      Seguimiento digital de pacientes, recogida de ePROs en estudios clínicos e IA privada en entornos sanitarios.
+    </p>
+    <div class="stack">
+      <a class="btn primary" href={`mailto:${site.email}`}>Escríbeme</a>
+      <a class="btn ghost" href={site.linkedin} rel="me">Conectar en LinkedIn</a>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Información de contacto</h2>
+    <dl class="small">
+      <dt>Web</dt><dd><a href={site.url}>samuelsalas.dev</a></dd>
+      <dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+      <dt>LinkedIn</dt><dd><a href={site.linkedin} rel="me">linkedin.com/in/samuelsalasf</a></dd>
+      <dt>Ubicación</dt><dd>{profile.location}</dd>
+    </dl>
+  </section>
+  <section class="card">
+    <h2>Temas de los que hablo</h2>
+    <ul class="chips">{profile.topics.map((t) => <li>{t}</li>)}</ul>
+  </section>
+</aside>
+
+<style>
+  .stack { display: grid; gap: .5rem; margin-top: .9rem; }
+  .stack .btn { justify-content: center; }
+  dl { margin: 0; display: grid; gap: .15rem; }
+  dt { font-weight: 700; margin-top: .5rem; }
+  dt:first-child { margin-top: 0; }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  .cta { border-top: 4px solid var(--accent); }
+</style>

@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import PostCard from '../../components/PostCard.astro';
+import { site, profile, sortedPosts } from '../../data/profile';
+
+const title = `Publicaciones · ${profile.name}`;
+const description = 'Ideas y proyectos sobre software para salud, investigación clínica, ePROs, espacios de datos e IA local en hospitales.';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  '@id': `${site.url}publicaciones/#blog`,
+  url: `${site.url}publicaciones/`,
+  name: title,
+  inLanguage: 'es',
+  author: { '@id': `${site.url}#person` },
+  blogPost: sortedPosts.map((p) => ({
+    '@type': 'BlogPosting',
+    headline: p.title,
+    url: `${site.url}publicaciones/${p.slug}/`,
+    ...(p.date && { datePublished: p.date }),
+  })),
+};
+---
+<Base title={title} description={description} path="/publicaciones/" jsonLd={jsonLd}>
+  <div class="wrap">
+    <main class="col">
+      <section class="card">
+        <h1>Publicaciones</h1>
+        <p class="muted">{description}</p>
+      </section>
+      {sortedPosts.map((post) => <PostCard post={post} />)}
+    </main>
+    <Sidebar />
+  </div>
+</Base>
+<style>
+  h1 { font-size: 1.5rem; margin-bottom: .4rem; }
+  p { margin: 0; }
+</style>

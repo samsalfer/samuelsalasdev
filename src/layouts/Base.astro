@@ -1,0 +1,106 @@
+---
+import { site, profile } from '../data/profile';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  jsonLd?: object;
+  ogType?: string;
+}
+const { title, description, path = '/', jsonLd, ogType = 'website' } = Astro.props;
+const canonical = new URL(path, site.url).href;
+const nav = [
+  { href: '/', label: 'Perfil' },
+  { href: '/publicaciones/', label: 'Publicaciones' },
+  { href: '/#proyectos', label: 'Proyectos' },
+  { href: '/#contacto', label: 'Contacto' },
+];
+const current = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="es_ES" />
+    <meta name="theme-color" content="#0f6b63" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-in">
+        <a href="/" class="brand" aria-label="Inicio">
+          <span class="logo">{profile.initials}</span>
+          <span class="brand-name">samuelsalas<span class="dim">.dev</span></span>
+        </a>
+        <nav aria-label="Principal">
+          {nav.map((n) => (
+            <a href={n.href} class:list={{ active: n.href === current || (n.href !== '/' && current.startsWith(n.href)) }}>{n.label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <slot />
+    <footer class="foot">
+      <p>
+        © {new Date().getFullYear()} {profile.name} · <a href={site.linkedin} rel="me">LinkedIn</a> ·
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --bg: #f1f4f3; --card: #ffffff; --fg: #15201f; --muted: #5b6b69; --line: #dde5e3;
+    --accent: #0f6b63; --accent-2: #12a594; --chip: #e7f3f1; --radius: 12px;
+    --shadow: 0 0 0 1px var(--line);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1211; --card: #121c1b; --fg: #e4eeec; --muted: #9bb0ad; --line: #22302e;
+      --accent: #5cc8b8; --accent-2: #3fb8a6; --chip: #173230;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  h1, h2, h3 { line-height: 1.2; margin: 0; }
+  .topbar { position: sticky; top: 0; z-index: 10; background: var(--card); border-bottom: 1px solid var(--line); }
+  .topbar-in { max-width: 1128px; margin: 0 auto; padding: .6rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .brand { display: flex; align-items: center; gap: .6rem; color: var(--fg); font-weight: 700; }
+  .brand:hover { text-decoration: none; }
+  .logo { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: var(--accent); color: #fff; font-size: .85rem; }
+  .dim { color: var(--muted); font-weight: 500; }
+  .topbar nav { display: flex; gap: .25rem; flex-wrap: wrap; }
+  .topbar nav a { color: var(--muted); padding: .4rem .7rem; border-radius: 8px; font-size: .92rem; font-weight: 600; }
+  .topbar nav a:hover { background: var(--chip); text-decoration: none; color: var(--fg); }
+  .topbar nav a.active { color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent); border-radius: 0; }
+  @media (max-width: 560px) { .brand-name { display: none; } }
+  .wrap { max-width: 1128px; margin: 1.5rem auto; padding: 0 1rem; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 1.5rem; align-items: start; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+  .col { display: grid; gap: .75rem; }
+  .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.25rem 1.5rem; }
+  .card > h2 { font-size: 1.2rem; margin-bottom: .9rem; }
+  .muted { color: var(--muted); }
+  .small { font-size: .88rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: 0; list-style: none; }
+  .chips li, .chip { background: var(--chip); color: var(--accent); border-radius: 999px; padding: .2rem .65rem; font-size: .8rem; font-weight: 600; }
+  .btn { display: inline-flex; align-items: center; gap: .4rem; padding: .45rem 1rem; border-radius: 999px; font-weight: 700; font-size: .95rem; border: 1.5px solid var(--accent); }
+  .btn:hover { text-decoration: none; }
+  .btn.primary { background: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { .btn.primary { color: #06211e; } }
+  .btn.ghost { color: var(--accent); }
+  .foot { text-align: center; color: var(--muted); font-size: .85rem; padding: 2rem 1rem 3rem; }
+</style>

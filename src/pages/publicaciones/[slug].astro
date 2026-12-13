@@ -1,0 +1,87 @@
+---
+import Base from '../../layouts/Base.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import PostCard from '../../components/PostCard.astro';
+import { site, profile, posts, sortedPosts, formatDate, excerpt, personLd, type Post } from '../../data/profile';
+
+export function getStaticPaths() {
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+const { post } = Astro.props as { post: Post };
+const path = `/publicaciones/${post.slug}/`;
+const url = new URL(path, site.url).href;
+const description = excerpt(post.body, 155);
+const paragraphs = post.body.split(/\n{2,}/);
+const related = sortedPosts.filter((p) => p.slug !== post.slug && p.tags.some((t) => post.tags.includes(t))).slice(0, 2);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BlogPosting',
+      '@id': `${url}#post`,
+      headline: post.title,
+      description,
+      url,
+      mainEntityOfPage: url,
+      inLanguage: 'es',
+      keywords: post.tags.join(', '),
+      ...(post.date && { datePublished: post.date }),
+      author: { '@id': `${site.url}#person` },
+      publisher: { '@id': `${site.url}#person` },
+      isPartOf: { '@id': `${site.url}publicaciones/#blog` },
+    },
+    personLd,
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: site.url },
+        { '@type': 'ListItem', position: 2, name: 'Publicaciones', item: `${site.url}publicaciones/` },
+        { '@type': 'ListItem', position: 3, name: post.title, item: url },
+      ],
+    },
+  ],
+};
+---
+<Base title={`${post.title} · ${profile.name}`} description={description} path={path} jsonLd={jsonLd} ogType="article">
+  <div class="wrap">
+    <main class="col">
+      <article class="card">
+        <nav class="crumbs small"><a href="/">Perfil</a> › <a href="/publicaciones/">Publicaciones</a></nav>
+        <header class="who">
+          <span class="av">{profile.initials}</span>
+          <div>
+            <a href="/" class="name">{profile.name}</a>
+            <div class="muted small">{profile.headline}</div>
+            {post.date && <time class="muted small" datetime={post.date}>{formatDate(post.date)}</time>}
+          </div>
+        </header>
+        <h1>{post.title}</h1>
+        <div class="body">
+          {paragraphs.map((p) => <p>{p}</p>)}
+        </div>
+        <ul class="chips">{post.tags.map((t) => <li>{t}</li>)}</ul>
+        <p class="small muted li">Publicado originalmente en <a href={site.linkedin} rel="me">LinkedIn</a>. ¿Lo comentamos allí?</p>
+      </article>
+      {related.length > 0 && (
+        <section class="card">
+          <h2>Más publicaciones</h2>
+          <div class="grid2">{related.map((p) => <PostCard post={p} compact />)}</div>
+        </section>
+      )}
+    </main>
+    <Sidebar />
+  </div>
+</Base>
+<style>
+  .crumbs { margin-bottom: 1rem; color: var(--muted); }
+  .who { display: flex; gap: .7rem; align-items: center; margin-bottom: 1rem; }
+  .who .small { display: block; font-size: .8rem; }
+  .name { color: var(--fg); font-weight: 700; }
+  .av { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; }
+  h1 { font-size: 1.55rem; margin-bottom: 1rem; }
+  .body p { margin: 0 0 1rem; white-space: pre-line; font-size: 1.04rem; }
+  .li { margin: 1rem 0 0; }
+  h2 { font-size: 1.15rem; margin-bottom: .8rem; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .75rem; }
+</style>
