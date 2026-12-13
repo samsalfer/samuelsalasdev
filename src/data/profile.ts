@@ -95,30 +95,34 @@ export const education = [
   { school: 'IES Alixar', degree: 'Técnico en Explotación de Sistemas Informáticos', years: '2006 – 2008' },
 ];
 
-export type Project = { name: string; kind: 'producto' | 'investigación'; summary: string; role?: string; tags: string[]; link?: string };
+export type Project = { name: string; kind: 'producto' | 'investigación'; summary: string; outcome?: string; role?: string; tags: string[]; link?: string };
 
 export const projects: Project[] = [
   {
     name: 'PWA configurable para estudios clínicos',
     kind: 'producto',
+    outcome: 'Una sola app para todos los estudios.',
     summary: 'Una sola app y un único backend para todos los estudios. El subdominio decide nombre, colores, menús, cuestionarios y reglas de notificación. El paciente la instala desde el navegador y completa sus ePROs desde casa.',
     tags: ['ePRO', 'PWA', 'Seguimiento remoto'],
   },
   {
     name: 'App de traslados para celadores',
     kind: 'producto',
+    outcome: 'Traslados coordinados, sin llamadas.',
     summary: 'Integra el trabajo de los celadores en el ecosistema digital del hospital: tareas coordinadas, trazabilidad y datos, sin llamadas innecesarias. Presentada en el 30.º Congreso de SADECA.',
     tags: ['Gestión hospitalaria', 'Procesos'],
   },
   {
     name: '“Diraia”, copiloto de resumen clínico',
     kind: 'producto',
+    outcome: 'Resumen de la historia en segundos.',
     summary: 'Extensión de Chrome que captura la historia que ya está en pantalla y genera un resumen orientado a la consulta con Gemini Nano o un modelo local. Los datos no salen del entorno hospitalario.',
     tags: ['IA local', 'Chrome', 'Gemini Nano'],
   },
   {
     name: 'Chatbot educativo para pacientes',
     kind: 'producto',
+    outcome: 'Dudas resueltas en WhatsApp, 24/7.',
     summary: 'Asistente en las apps y en WhatsApp que resuelve dudas sobre los materiales educativos, con BuilderBot y modelos de IA en local.',
     tags: ['IA local', 'WhatsApp', 'Pacientes'],
   },
@@ -422,6 +426,7 @@ export const personLd = {
   alumniOf: education.map((e) => ({ '@type': 'EducationalOrganization', name: e.school })),
   knowsAbout: [...Object.values(skills).flat(), 'Investigación clínica', 'Seguimiento digital de pacientes'],
   award: honors.filter((h) => h.title.startsWith('Premio')).map((h) => h.title),
+  hasCredential: education.map((e) => ({ '@type': 'EducationalOccupationalCredential', name: e.degree, recognizedBy: { '@type': 'EducationalOrganization', name: e.school } })),
   sameAs: [site.linkedin],
 };
 

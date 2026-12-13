@@ -82,9 +82,9 @@ const jsonLd = {
 };
 
 const nav = [
-  { href: '#servicios', label: 'Qué hago' },
-  { href: '#proyectos', label: 'Proyectos' },
-  { href: '#experiencia', label: 'Experiencia' },
+  { href: '#servicios', label: 'Servicios' },
+  { href: '#casos', label: 'Casos' },
+  { href: '#como', label: 'Cómo trabajo' },
   { href: '#preguntas', label: 'Preguntas' },
 ];
 ---
@@ -106,11 +106,11 @@ const nav = [
         <p class="pill"><b>HealthTech · IA</b> Ingeniero de software en Sevilla</p>
         <h1 id="h1">Software para salud que llega al paciente</h1>
         <p class="sub">
-          Soy <strong>{profile.name}</strong>, ingeniero de software. Creo productos digitales para salud e investigación clínica, con IA que no saca los datos del centro.
+          Soy <strong>{profile.name}</strong>. Apps para pacientes, estudios clínicos e IA que no saca los datos del hospital.
         </p>
         <div class="actions">
           <a class="btn dark" href={`mailto:${site.email}`}><span class="mono">@</span> Escríbeme</a>
-          <a class="btn light" href="#proyectos">Ver proyectos <span class="arr">→</span></a>
+          <a class="btn light" href="#casos">Ver casos <span class="arr">→</span></a>
         </div>
 
         <div class="tabs" role="tablist" aria-label="Ejemplos de trabajo">
@@ -194,17 +194,13 @@ const nav = [
       </div>
     </section>
 
-    <!-- ACERCA DE -->
-    <section id="acerca" aria-labelledby="h-acerca">
-      <div class="wrap about rv">
-        <p class="eyebrow mono">Acerca de</p>
-        <h2 id="h-acerca">Del problema del profesional a un producto que se usa</h2>
-        <div class="about-txt">
-          <p>Llevo desde 2017 construyendo software dentro de un hospital público: apps para pacientes, datos para investigación e IA que no saca los datos del centro.</p>
-        </div>
-        <ul class="facts">
-          <li><b>2017</b><span>construyendo software para salud</span></li>
+    <!-- CIFRAS -->
+    <section class="proof" aria-label="En cifras">
+      <div class="wrap">
+        <ul class="facts rv">
+          <li><b>+9 años</b><span>creando software en un hospital público</span></li>
           <li><b>7</b><span>proyectos de investigación nacionales y europeos</span></li>
+          <li><b>Premio</b><span>Novartis-IESE a la excelencia en gestión sanitaria</span></li>
           <li><b>0</b><span>datos clínicos enviados a nubes de terceros</span></li>
         </ul>
       </div>
@@ -214,8 +210,8 @@ const nav = [
     <section id="servicios" aria-labelledby="h-serv" class="tight">
       <div class="wrap">
         <div class="center rv">
-          <h2 id="h-serv">Qué hago</h2>
-          <p class="sub">Siempre con el dato clínico bajo control.</p>
+          <h2 id="h-serv">Qué puedo hacer por ti</h2>
+          <p class="sub">Software de salud que se usa, con el dato clínico bajo control.</p>
         </div>
         <div class="feat">
           <article class="card row-f rv">
@@ -228,28 +224,32 @@ const nav = [
               </div></div></div>
             </div>
             <div class="txt">
-              <h3>Apps para estudios clínicos</h3>
-              <ul><li>Una sola PWA configurable para todos tus estudios</li><li>Sin tiendas de apps: el paciente la instala desde un enlace</li><li>Recordatorios y datos en tiempo real para el equipo</li></ul>
+              <p class="n mono">ESTUDIOS CLÍNICOS</p>
+              <h3>Tu estudio, en el móvil del paciente</h3>
+              <p>Apps de seguimiento y ePROs con la imagen de tu estudio, sin pasar por las tiendas de apps.</p>
+              <ul class="chips"><li>PWA</li><li>Cuestionarios PROM</li><li>Recordatorios</li><li>Panel del investigador</li></ul>
             </div>
           </article>
           <article class="card row-f flip rv">
             <div class="vis ember">
               <div class="mini">
                 <h6>Asistente clínico <span class="tag ok">local</span></h6>
-                <div class="field"><span>Modelo</span>Llama 3 · 8B</div>
+                <div class="field"><span>Modelo</span>Open source</div>
                 <div class="field"><span>Ubicación</span>Red del hospital</div>
                 <div class="field"><span>Datos enviados fuera</span>Ninguno</div>
               </div>
             </div>
             <div class="txt">
-              <h3>IA privada en sanidad</h3>
-              <ul><li>Modelos open source en tu servidor o en el navegador</li><li>Resúmenes, clasificación y chat sobre documentación</li><li>Con los límites claros: ética, impacto y regulación</li></ul>
+              <p class="n mono">IA PRIVADA</p>
+              <h3>IA en tu centro, sin sacar los datos</h3>
+              <p>Resúmenes, clasificación y asistentes que corren en tu servidor o en el navegador.</p>
+              <ul class="chips"><li>LLMs open source</li><li>Servidor con GPU</li><li>Gemini Nano</li><li>RGPD</li></ul>
             </div>
           </article>
           <article class="card row-f rv">
             <div class="vis peach">
               <div class="mini">
-                <h6>Del prototipo al uso real <span class="tag new">producto</span></h6>
+                <h6>Del problema al uso real <span class="tag new">producto</span></h6>
                 <div class="field"><span>1 · Problema</span>Profesionales</div>
                 <div class="field"><span>2 · Prototipo</span>Validar rápido</div>
                 <div class="field"><span>3 · Integración</span>Sistemas existentes</div>
@@ -257,80 +257,54 @@ const nav = [
               </div>
             </div>
             <div class="txt">
-              <h3>Productos digitales de salud</h3>
-              <ul><li>Arquitectura pensada para reutilizar y evolucionar</li><li>Integración con lo que el hospital ya tiene</li><li>Trazabilidad y datos para tomar decisiones</li></ul>
+              <p class="n mono">PRODUCTO DIGITAL</p>
+              <h3>De la idea a algo que el hospital usa</h3>
+              <p>Productos que se integran con lo que ya tienes y se mantienen durante años.</p>
+              <ul class="chips"><li>Arquitectura</li><li>Integración</li><li>Trazabilidad</li><li>Datos para decidir</li></ul>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- PROYECTOS -->
-    <section id="proyectos" aria-labelledby="h-proy" class="tight">
+    <!-- CASOS -->
+    <section id="casos" aria-labelledby="h-casos" class="tight">
       <div class="wrap">
         <div class="center rv">
-          <h2 id="h-proy">Proyectos</h2>
-          <p class="sub">Productos propios y proyectos de investigación nacionales y europeos.</p>
+          <h2 id="h-casos">Ya funcionando</h2>
+          <p class="sub">Productos en uso y proyectos de investigación en los que participo.</p>
         </div>
         <div class="hair grid4 rv">
-          {products.map((p, i) => (
+          {products.map((p) => (
             <article>
-              <p class="n mono">PRODUCTO {i + 1}</p>
               <h3>{p.name}</h3>
+              <p class="out">{p.outcome}</p>
               <ul class="chips">{p.tags.map((t) => <li>{t}</li>)}</ul>
             </article>
           ))}
         </div>
-        <div class="hair research rv">
+        <ul class="logos rv" aria-label="Proyectos de investigación">
           {research.map((p) => (
-            <article>
-              <h3 title={p.summary}>{p.link ? <a href={p.link} rel="noopener">{p.name}</a> : p.name}</h3>
-              <span class="role mono">{p.role}</span>
-            </article>
+            <li title={p.summary}>{p.link ? <a href={p.link} rel="noopener">{p.name}</a> : p.name}</li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
 
-    <!-- EXPERIENCIA -->
-    <section id="experiencia" aria-labelledby="h-exp" class="tight">
+    <!-- CÓMO TRABAJO -->
+    <section id="como" aria-labelledby="h-como" class="tight">
       <div class="wrap">
-        <div class="center rv"><h2 id="h-exp">Experiencia</h2></div>
-        <ol class="card timeline rv">
-          {experience.map((e) => (
-            <li>
-              <p class="when mono">{e.start} – {e.end}<br /><span>{e.duration}</span></p>
-              <div>
-                <h3>{e.role}</h3>
-                <p class="org">{e.org}{e.type && ` · ${e.type}`}{e.location && ` · ${e.location}`}</p>
-              </div>
-            </li>
-          ))}
+        <div class="center rv"><h2 id="h-como">Cómo trabajamos</h2></div>
+        <ol class="hair steps rv">
+          <li><span class="n mono">01</span><h3>Café</h3><p>Me cuentas el problema.</p></li>
+          <li><span class="n mono">02</span><h3>Prototipo</h3><p>Algo que se toca, rápido.</p></li>
+          <li><span class="n mono">03</span><h3>Piloto</h3><p>Con usuarios reales.</p></li>
+          <li><span class="n mono">04</span><h3>En marcha</h3><p>Integrado y mantenido.</p></li>
         </ol>
-
-        <div class="duo">
-          <div class="card pad rv">
-            <p class="eyebrow mono">Educación</p>
-            <ul class="list">
-              {education.map((e) => <li><b>{e.degree}</b><span>{e.school} · {e.years}</span></li>)}
-            </ul>
-          </div>
-          <div class="card pad rv">
-            <p class="eyebrow mono">Reconocimientos</p>
-            <ul class="list">
-              {honors.map((h) => <li><b>{h.title}</b><span>{h.detail}</span></li>)}
-            </ul>
-          </div>
-        </div>
-
-        <div class="card pad skills rv">
-          <p class="eyebrow mono">Aptitudes</p>
-          <ul class="chips big">{Object.values(skills).flat().map((s) => <li>{s}</li>)}</ul>
-        </div>
       </div>
     </section>
 
-    <!-- FAQ -->
+    <!-- FAQ + TRAYECTORIA (plegado: visible para buscadores y agentes, sin cargar la vista) -->
     <section id="preguntas" aria-labelledby="h-faq" class="tight">
       <div class="wrap narrow">
         <div class="center rv"><h2 id="h-faq">Preguntas frecuentes</h2></div>
@@ -341,6 +315,23 @@ const nav = [
               <p>{f.a}</p>
             </details>
           ))}
+          <details id="trayectoria">
+            <summary>Trayectoria, formación y aptitudes</summary>
+            <h3 class="mini-h">Experiencia</h3>
+            <ul class="list">
+              {experience.map((e) => (
+                <li><b>{e.role} · {e.org}</b><span>{e.start} – {e.end}{e.type && ` · ${e.type}`}</span>{e.description && <span>{e.description.join(' ')}</span>}</li>
+              ))}
+            </ul>
+            <h3 class="mini-h">Formación</h3>
+            <ul class="list">{education.map((e) => <li><b>{e.degree}</b><span>{e.school} · {e.years}</span></li>)}</ul>
+            <h3 class="mini-h">Reconocimientos</h3>
+            <ul class="list">{honors.map((h) => <li><b>{h.title}</b><span>{h.detail}</span></li>)}</ul>
+            <h3 class="mini-h">Proyectos de investigación</h3>
+            <ul class="list">{research.map((p) => <li><b>{p.name} · {p.role}</b><span>{p.summary}</span></li>)}</ul>
+            <h3 class="mini-h">Aptitudes</h3>
+            <p>{Object.values(skills).flat().join(' · ')}</p>
+          </details>
         </div>
       </div>
     </section>
@@ -348,9 +339,8 @@ const nav = [
     <!-- CIERRE -->
     <section class="close" id="contacto" aria-labelledby="h-close">
       <div class="wrap">
-        <h2 id="h-close">¿Hablamos?</h2>
+        <h2 id="h-close">Empecemos<br />por un café</h2>
         <p class="ghost" aria-hidden="true">salud · datos · IA</p>
-        <p class="sub">¿Un estudio que necesita datos del paciente o IA sin sacar los datos del centro? Escríbeme.</p>
         <div class="actions">
           <a class="btn dark" href={`mailto:${site.email}`}><span class="mono">@</span> {site.email}</a>
           <a class="btn light" href={site.linkedin} rel="me">LinkedIn <span class="arr">→</span></a>
@@ -450,17 +440,30 @@ const nav = [
   .field span { color: var(--ink-3); }
   @media (max-width: 760px) { .pill { font-size: .8rem; } .hero h1 { font-size: 2.6rem; } .view { padding: 14px; } .stop { grid-template-columns: 44px 1fr; font-size: .85rem; } .stop .tag { grid-column: 2; justify-self: start; } .v-split { grid-template-columns: 1fr; } .tabs { flex-wrap: wrap; justify-content: center; } }
 
-  /* ACERCA */
-  .about { max-width: 860px; }
-  .eyebrow { font-size: .8rem; color: var(--accent-2); letter-spacing: .04em; text-transform: uppercase; }
-  .about h2 { margin-top: 10px; }
-  .about-txt { margin-top: 22px; display: grid; gap: 14px; font-size: 1.12rem; }
-  .facts { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 40px; border-top: 1px solid var(--line); }
-  .facts li { padding: 20px 20px 0 0; }
+  /* CIFRAS */
+  .proof { padding: 90px 0 30px; }
+  .facts { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
+  .facts li { padding: 22px 20px 0 0; }
   .facts b { display: block; font-size: 2.4rem; font-weight: 600; letter-spacing: -.05em; line-height: 1; }
   .facts span { color: var(--ink-2); font-size: .92rem; }
-  @media (max-width: 640px) { .facts { grid-template-columns: 1fr; } }
+  @media (max-width: 860px) { .facts { grid-template-columns: 1fr 1fr; gap: 0 10px; } }
   section.tight { padding-top: 40px; }
+  .txt .chips { margin-top: 18px; }
+  .txt .chips li { padding: 5px 12px; font-size: .82rem; color: var(--ink-2); }
+  .txt .chips li::before { display: none; }
+  .out { color: var(--ink) !important; font-weight: 500; }
+  .logos { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 34px; margin-top: 34px; }
+  .logos li { font-weight: 600; font-size: 1.25rem; letter-spacing: -.02em; color: var(--ink-3); }
+  .logos a { text-decoration: none; }
+  .logos a:hover { color: var(--accent-2); }
+  .steps { list-style: none; grid-template-columns: repeat(4, 1fr); }
+  .steps > li { padding: 26px; border-right: 1px solid var(--line); }
+  .steps > li:last-child { border-right: 0; }
+  .steps h3 { margin-top: 8px; font-size: 1.25rem; }
+  .steps p { margin-top: 4px; font-size: .95rem; }
+  @media (max-width: 760px) { .steps { grid-template-columns: 1fr 1fr; } .steps > li:nth-child(2n) { border-right: 0; } .steps > li { border-bottom: 1px solid var(--line); } }
+  .mini-h { font-size: .8rem; color: var(--accent-2); text-transform: uppercase; letter-spacing: .04em; margin-top: 18px; font-weight: 500; }
+  .list li span + span { margin-top: 4px; }
 
   /* FEATURE ROWS */
   .feat { display: grid; gap: 16px; margin-top: 56px; }
@@ -515,19 +518,6 @@ const nav = [
   @media (max-width: 1000px) { .grid4 { grid-template-columns: 1fr 1fr; } .grid4 > article:nth-child(2n) { border-right: 0; } .grid4 > article { border-bottom: 1px solid var(--line); } }
   @media (max-width: 640px) { .grid4, .research { grid-template-columns: 1fr; } .hair > article { border-right: 0 !important; } }
 
-  /* EXPERIENCIA */
-  .timeline { list-style: none; margin-top: 56px; padding: 10px 34px; }
-  .timeline > li { display: grid; grid-template-columns: 170px 1fr; gap: 24px; padding: 26px 0; border-top: 1px solid var(--line); }
-  .timeline > li:first-child { border-top: 0; }
-  .when { font-size: .82rem; color: var(--ink); }
-  .when span { color: var(--ink-3); }
-  .org { margin-top: 4px; }
-  .desc { margin: 12px 0 4px; padding-left: 18px; color: var(--ink-2); font-size: .96rem; }
-  .desc li { margin: 4px 0; }
-  .timeline .chips { margin-top: 12px; }
-  @media (max-width: 640px) { .timeline { padding: 6px 20px; } .timeline > li { grid-template-columns: 1fr; gap: 6px; } }
-  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
-  @media (max-width: 760px) { .duo { grid-template-columns: 1fr; } }
   .pad { padding: 28px 30px; }
   .list { list-style: none; margin-top: 10px; }
   .list li { padding: 12px 0; border-top: 1px solid var(--line); display: grid; gap: 2px; }
