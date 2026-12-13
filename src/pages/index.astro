@@ -1,11 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
-import Sidebar from '../components/Sidebar.astro';
 import {
-  site, profile, experience, education, projects, skills, honors, personLd, slugify,
+  site, profile, experience, education, projects, skills, honors, services, faq, personLd,
 } from '../data/profile';
 
-const title = `${profile.name} · ${profile.headline}`;
+const title = `${profile.name} · Ingeniero de software en salud digital e IA`;
 const description =
   'Ingeniero de software en Sevilla. Productos digitales para salud e investigación clínica: seguimiento de pacientes, ePROs, espacios de datos e IA local y privada.';
 
@@ -20,22 +19,56 @@ const jsonLd = {
       '@id': `${site.url}#profile`,
       url: site.url,
       name: title,
+      description,
       inLanguage: 'es',
-      mainEntity: { '@id': `${site.url}#person` },    },
+      dateModified: new Date().toISOString().slice(0, 10),
+      primaryImageOfPage: `${site.url}og.png`,
+      mainEntity: { '@id': `${site.url}#person` },
+      isPartOf: { '@id': `${site.url}#website` },
+    },
     personLd,
     {
       '@type': 'ProfessionalService',
       '@id': `${site.url}#service`,
-      name: `${profile.name} · HealthTech e IA`,
+      name: `${profile.name} · Software para salud e IA`,
       url: site.url,
+      image: `${site.url}og.png`,
+      email: site.email,
       founder: { '@id': `${site.url}#person` },
-      areaServed: 'ES',
-      inLanguage: 'es',
-      serviceType: [
-        'Apps de seguimiento de pacientes y ePROs para estudios clínicos',
-        'IA privada y local en entornos sanitarios',
-        'Desarrollo de productos digitales de salud',
-      ],
+      provider: { '@id': `${site.url}#person` },
+      address: { '@type': 'PostalAddress', addressLocality: 'Sevilla', addressRegion: 'Andalucía', addressCountry: 'ES' },
+      areaServed: { '@type': 'Country', name: 'España' },
+      knowsLanguage: 'es',
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Servicios',
+        itemListElement: services.map((sv) => ({
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', name: sv.name, description: sv.summary, provider: { '@id': `${site.url}#person` } },
+        })),
+      },
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${site.url}#proyectos`,
+      name: `Proyectos de ${profile.name}`,
+      itemListElement: projects.map((p, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: {
+          '@type': p.kind === 'producto' ? 'SoftwareApplication' : 'ResearchProject',
+          name: p.name,
+          description: p.summary,
+          keywords: p.tags.join(', '),
+          ...(p.kind === 'producto' && { applicationCategory: 'HealthApplication', author: { '@id': `${site.url}#person` } }),
+          ...(p.link && { url: p.link }),
+        },
+      })),
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${site.url}#faq`,
+      mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
     },
     {
       '@type': 'WebSite',
@@ -47,165 +80,481 @@ const jsonLd = {
     },
   ],
 };
+
+const nav = [
+  { href: '#servicios', label: 'Qué hago' },
+  { href: '#proyectos', label: 'Proyectos' },
+  { href: '#experiencia', label: 'Experiencia' },
+  { href: '#preguntas', label: 'Preguntas' },
+];
 ---
 <Base title={title} description={description} jsonLd={jsonLd}>
-  <div class="wrap">
-    <main class="col">
-      <!-- Tarjeta superior -->
-      <section class="card top" aria-labelledby="nombre">
-        <div class="cover" aria-hidden="true">
-          <svg viewBox="0 0 800 160" preserveAspectRatio="none">
-            <path d="M0 95 H260 l18 -40 l22 80 l20 -110 l18 70 H520 l14 -22 l14 22 H800" />
-          </svg>
-          <span class="code">&gt;_ salud · datos · IA</span>
+  <script is:inline>document.documentElement.classList.add('js')</script>
+
+  <header class="nav">
+    <a class="brand" href="/"><i aria-hidden="true"></i>Samuel Salas</a>
+    <nav class="links" aria-label="Secciones">
+      {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+    </nav>
+    <a class="cta-s" href={`mailto:${site.email}`}>Contactar</a>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero center" aria-labelledby="h1">
+      <div class="wrap">
+        <p class="pill"><b>HealthTech · IA</b> Ingeniero de software en Sevilla</p>
+        <h1 id="h1">Software para salud que llega al paciente</h1>
+        <p class="sub">
+          Soy <strong>{profile.name}</strong>, ingeniero de software. Creo productos digitales para salud e investigación clínica, con IA que no saca los datos del centro.
+        </p>
+        <div class="actions">
+          <a class="btn dark" href={`mailto:${site.email}`}><span class="mono">@</span> Escríbeme</a>
+          <a class="btn light" href="#proyectos">Ver proyectos <span class="arr">→</span></a>
         </div>
-        <div class="id">
-          {profile.avatar
-            ? <img class="avatar" src={profile.avatar} alt={profile.name} width="152" height="152" />
-            : <span class="avatar">{profile.initials}</span>}
-          <h1 id="nombre">{profile.name}</h1>
-          <p class="headline">{profile.headline}</p>
-          <p class="muted small">
-            {profile.location} · <a href="#contacto">Información de contacto</a>
-          </p>
-          <p class="orgs small">
-            <span>🏥 {profile.current}</span>
-            <span>🎓 {profile.education}</span>
-          </p>
-          <div class="actions">
-            <a class="btn primary" href={`mailto:${site.email}`}>Contactar</a>
-            <a class="btn ghost" href={site.linkedin} rel="me">Ver en LinkedIn</a>
+
+        <div class="tabs" role="tablist" aria-label="Ejemplos de trabajo">
+          <button role="tab" aria-selected="true" data-v="study">Estudios clínicos</button>
+          <button role="tab" aria-selected="false" data-v="ai">IA local</button>
+          <button role="tab" aria-selected="false" data-v="hosp">Hospital</button>
+        </div>
+        <div class="frame" aria-hidden="true">
+          <div class="app-bar"><b id="bar-t">Panel del estudio</b><span id="bar-s">Ejemplo ilustrativo</span></div>
+
+          <div class="view v-split on" data-view="study">
+            <div class="panel">
+              <h4>Cuestionarios de hoy <span>ePRO</span></h4>
+              <div class="stop"><span class="t">P-014</span><span>EQ-5D-5L · Semana 4</span><span class="tag ok">Completado</span></div>
+              <div class="stop"><span class="t">P-022</span><span>PROMIS Fatiga</span><span class="tag ok">Completado</span></div>
+              <div class="stop"><span class="t">P-031</span><span>EQ-5D-5L · Basal</span><span class="tag wait">Recordatorio enviado</span></div>
+              <div class="stop"><span class="t">P-037</span><span>Diario de síntomas</span><span class="tag ok">Completado</span></div>
+              <div class="stop"><span class="t">P-040</span><span>Alta en el estudio</span><span class="tag new">Nuevo</span></div>
+            </div>
+            <div class="stack">
+              <div class="kpis">
+                <div><small>Pacientes</small><b>48</b></div>
+                <div><small>Adherencia</small><b>91 %</b></div>
+                <div><small>Papel</small><b>0</b></div>
+              </div>
+              <div class="panel">
+                <h4>Respuestas esta semana <span>PWA</span></h4>
+                <div class="bars-mini"><i style="height:55%"></i><i style="height:70%"></i><i style="height:48%"></i><i class="hi" style="height:92%"></i><i style="height:66%"></i></div>
+                <div class="days"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="view v-split" data-view="ai">
+            <div class="panel">
+              <h4>Resumen para la consulta <span class="tag ok">Modelo local</span></h4>
+              <p class="lbl">Problemas activos</p>
+              <ul class="sum"><li>HTA en tratamiento</li><li>DM2 con HbA1c 7,9 %</li><li>ERC estadio 3a</li></ul>
+              <p class="lbl">Alertas</p>
+              <ul class="sum warn"><li>Alergia a penicilina</li><li>Interacción: AINE + IECA</li></ul>
+              <p class="lbl">Pendiente</p>
+              <ul class="sum"><li>Revisar analítica de control</li></ul>
+            </div>
+            <div class="stack">
+              <div class="kpis">
+                <div><small>Datos fuera</small><b>0</b></div>
+                <div><small>APIs externas</small><b>0</b></div>
+                <div><small>Tiempo</small><b>8 s</b></div>
+              </div>
+              <div class="panel">
+                <h4>Dónde corre <span>infraestructura</span></h4>
+                <div class="field"><span>Navegador</span>Gemini Nano</div>
+                <div class="field"><span>Red del hospital</span>Servidor GPU · open source</div>
+                <div class="field"><span>Nube de terceros</span>—</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="view v-split" data-view="hosp">
+            <div class="panel">
+              <h4>Traslados en curso <span>Celadores</span></h4>
+              <div class="stop"><span class="t">09:12</span><span>Urgencias → Planta 4</span><span class="tag ok">En curso</span></div>
+              <div class="stop"><span class="t">09:20</span><span>Planta 2 → Radiología</span><span class="tag ok">Asignado</span></div>
+              <div class="stop"><span class="t">09:25</span><span>Observación → Planta 6</span><span class="tag wait">Esperando cama</span></div>
+              <div class="stop"><span class="t">09:31</span><span>Quirófano → Reanimación</span><span class="tag new">Nuevo</span></div>
+            </div>
+            <div class="stack">
+              <div class="kpis">
+                <div><small>Llamadas</small><b>0</b></div>
+                <div><small>Trazabilidad</small><b>100 %</b></div>
+                <div><small>Espera media</small><b>6 min</b></div>
+              </div>
+              <div class="panel">
+                <h4>Traslados por hora <span>hoy</span></h4>
+                <div class="bars-mini"><i style="height:40%"></i><i style="height:62%"></i><i class="hi" style="height:88%"></i><i style="height:70%"></i><i style="height:52%"></i></div>
+                <div class="days"><span>8h</span><span>9h</span><span>10h</span><span>11h</span><span>12h</span></div>
+              </div>
+            </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- Acerca de: primer párrafo = respuesta directa para buscadores e IA -->
-      <section class="card" id="acerca" aria-labelledby="h-acerca">
-        <h2 id="h-acerca">Acerca de</h2>
-        {profile.about.map((p) => <p>{p}</p>)}
-      </section>
+    <!-- ACERCA DE -->
+    <section id="acerca" aria-labelledby="h-acerca">
+      <div class="wrap about rv">
+        <p class="eyebrow mono">Acerca de</p>
+        <h2 id="h-acerca">Del problema del profesional a un producto que se usa</h2>
+        <div class="about-txt">
+          <p>Llevo desde 2017 construyendo software dentro de un hospital público: apps para pacientes, datos para investigación e IA que no saca los datos del centro.</p>
+        </div>
+        <ul class="facts">
+          <li><b>2017</b><span>construyendo software para salud</span></li>
+          <li><b>7</b><span>proyectos de investigación nacionales y europeos</span></li>
+          <li><b>0</b><span>datos clínicos enviados a nubes de terceros</span></li>
+        </ul>
+      </div>
+    </section>
 
-      <!-- Experiencia -->
-      <section class="card" id="experiencia" aria-labelledby="h-exp">
-        <h2 id="h-exp">Experiencia</h2>
-        <ol class="timeline">
-          {experience.map((e) => (
-            <li>
-              <span class="dot" aria-hidden="true">{e.org.slice(0, 1)}</span>
-              <div>
-                <h3>{e.role}</h3>
-                <p class="small">{e.org}{e.type && ` · ${e.type}`}</p>
-                <p class="muted small">{e.start} – {e.end} · {e.duration}{e.location && ` · ${e.location}`}</p>
-                {e.description && <ul class="desc">{e.description.map((d) => <li>{d}</li>)}</ul>}
-                {e.skills.length > 0 && <p class="small"><strong>Aptitudes:</strong> {e.skills.join(' · ')}</p>}
+    <!-- SERVICIOS -->
+    <section id="servicios" aria-labelledby="h-serv" class="tight">
+      <div class="wrap">
+        <div class="center rv">
+          <h2 id="h-serv">Qué hago</h2>
+          <p class="sub">Siempre con el dato clínico bajo control.</p>
+        </div>
+        <div class="feat">
+          <article class="card row-f rv">
+            <div class="vis peach">
+              <div class="phone"><div class="scr"><div class="notch"></div><div class="in">
+                <h5>Estudio CARDIO-26</h5><small>Tu cuestionario de hoy</small>
+                <div class="job"><b>¿Cómo te encuentras hoy?</b><div class="row"><span>Bien</span><span>Regular</span><span class="go">Mal</span></div></div>
+                <div class="job"><b>Dolor (0–10)</b><div class="row"><span>0–3</span><span class="go">4–6</span><span>7–10</span></div></div>
+                <div class="send">Enviar</div>
+              </div></div></div>
+            </div>
+            <div class="txt">
+              <h3>Apps para estudios clínicos</h3>
+              <ul><li>Una sola PWA configurable para todos tus estudios</li><li>Sin tiendas de apps: el paciente la instala desde un enlace</li><li>Recordatorios y datos en tiempo real para el equipo</li></ul>
+            </div>
+          </article>
+          <article class="card row-f flip rv">
+            <div class="vis ember">
+              <div class="mini">
+                <h6>Asistente clínico <span class="tag ok">local</span></h6>
+                <div class="field"><span>Modelo</span>Llama 3 · 8B</div>
+                <div class="field"><span>Ubicación</span>Red del hospital</div>
+                <div class="field"><span>Datos enviados fuera</span>Ninguno</div>
               </div>
-            </li>
-          ))}
-        </ol>
-      </section>
+            </div>
+            <div class="txt">
+              <h3>IA privada en sanidad</h3>
+              <ul><li>Modelos open source en tu servidor o en el navegador</li><li>Resúmenes, clasificación y chat sobre documentación</li><li>Con los límites claros: ética, impacto y regulación</li></ul>
+            </div>
+          </article>
+          <article class="card row-f rv">
+            <div class="vis peach">
+              <div class="mini">
+                <h6>Del prototipo al uso real <span class="tag new">producto</span></h6>
+                <div class="field"><span>1 · Problema</span>Profesionales</div>
+                <div class="field"><span>2 · Prototipo</span>Validar rápido</div>
+                <div class="field"><span>3 · Integración</span>Sistemas existentes</div>
+                <div class="field"><span>4 · Mantenimiento</span>Años, no meses</div>
+              </div>
+            </div>
+            <div class="txt">
+              <h3>Productos digitales de salud</h3>
+              <ul><li>Arquitectura pensada para reutilizar y evolucionar</li><li>Integración con lo que el hospital ya tiene</li><li>Trazabilidad y datos para tomar decisiones</li></ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-      <!-- Proyectos -->
-      <section class="card" id="proyectos" aria-labelledby="h-proy">
-        <h2 id="h-proy">Proyectos</h2>
-        <h3 class="sub">Productos que he construido</h3>
-        <div class="grid2">
-          {products.map((p) => (
-            <article class="proj" id={slugify(p.name)}>
-              <h4>{p.name}</h4>
-              <p class="small muted">{p.summary}</p>
+    <!-- PROYECTOS -->
+    <section id="proyectos" aria-labelledby="h-proy" class="tight">
+      <div class="wrap">
+        <div class="center rv">
+          <h2 id="h-proy">Proyectos</h2>
+          <p class="sub">Productos propios y proyectos de investigación nacionales y europeos.</p>
+        </div>
+        <div class="hair grid4 rv">
+          {products.map((p, i) => (
+            <article>
+              <p class="n mono">PRODUCTO {i + 1}</p>
+              <h3>{p.name}</h3>
               <ul class="chips">{p.tags.map((t) => <li>{t}</li>)}</ul>
             </article>
           ))}
         </div>
-        <h3 class="sub">Proyectos de investigación en los que participo</h3>
-        <ul class="research">
+        <div class="hair research rv">
           {research.map((p) => (
-            <li id={slugify(p.name)}>
-              <div>
-                <strong>{p.link ? <a href={p.link} rel="noopener">{p.name}</a> : p.name}</strong>
-                <span class="role small">{p.role}</span>
-              </div>
-              <p class="small muted">{p.summary}</p>
-            </li>
+            <article>
+              <h3 title={p.summary}>{p.link ? <a href={p.link} rel="noopener">{p.name}</a> : p.name}</h3>
+              <span class="role mono">{p.role}</span>
+            </article>
           ))}
-        </ul>
-      </section>
+        </div>
+      </div>
+    </section>
 
-      <!-- Educación -->
-      <section class="card" id="educacion" aria-labelledby="h-edu">
-        <h2 id="h-edu">Educación</h2>
-        <ol class="timeline">
-          {education.map((e) => (
+    <!-- EXPERIENCIA -->
+    <section id="experiencia" aria-labelledby="h-exp" class="tight">
+      <div class="wrap">
+        <div class="center rv"><h2 id="h-exp">Experiencia</h2></div>
+        <ol class="card timeline rv">
+          {experience.map((e) => (
             <li>
-              <span class="dot" aria-hidden="true">🎓</span>
+              <p class="when mono">{e.start} – {e.end}<br /><span>{e.duration}</span></p>
               <div>
-                <h3>{e.school}</h3>
-                <p class="small">{e.degree}</p>
-                <p class="muted small">{e.years}</p>
+                <h3>{e.role}</h3>
+                <p class="org">{e.org}{e.type && ` · ${e.type}`}{e.location && ` · ${e.location}`}</p>
               </div>
             </li>
           ))}
         </ol>
-      </section>
 
-      <!-- Reconocimientos -->
-      <section class="card" id="reconocimientos" aria-labelledby="h-rec">
-        <h2 id="h-rec">Reconocimientos y publicaciones</h2>
-        <ul class="plain">
-          {honors.map((h) => <li><strong>{h.title}</strong><br /><span class="muted small">{h.detail}</span></li>)}
-        </ul>
-      </section>
-
-      <!-- Aptitudes -->
-      <section class="card" id="aptitudes" aria-labelledby="h-apt">
-        <h2 id="h-apt">Aptitudes</h2>
-        {Object.entries(skills).map(([group, list]) => (
-          <div class="skillgroup">
-            <h3 class="sub">{group}</h3>
-            <ul class="chips">{list.map((s) => <li>{s}</li>)}</ul>
+        <div class="duo">
+          <div class="card pad rv">
+            <p class="eyebrow mono">Educación</p>
+            <ul class="list">
+              {education.map((e) => <li><b>{e.degree}</b><span>{e.school} · {e.years}</span></li>)}
+            </ul>
           </div>
-        ))}
-      </section>
-    </main>
+          <div class="card pad rv">
+            <p class="eyebrow mono">Reconocimientos</p>
+            <ul class="list">
+              {honors.map((h) => <li><b>{h.title}</b><span>{h.detail}</span></li>)}
+            </ul>
+          </div>
+        </div>
 
-    <Sidebar />
-  </div>
+        <div class="card pad skills rv">
+          <p class="eyebrow mono">Aptitudes</p>
+          <ul class="chips big">{Object.values(skills).flat().map((s) => <li>{s}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="preguntas" aria-labelledby="h-faq" class="tight">
+      <div class="wrap narrow">
+        <div class="center rv"><h2 id="h-faq">Preguntas frecuentes</h2></div>
+        <div class="card faq rv">
+          {faq.map((f) => (
+            <details>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CIERRE -->
+    <section class="close" id="contacto" aria-labelledby="h-close">
+      <div class="wrap">
+        <h2 id="h-close">¿Hablamos?</h2>
+        <p class="ghost" aria-hidden="true">salud · datos · IA</p>
+        <p class="sub">¿Un estudio que necesita datos del paciente o IA sin sacar los datos del centro? Escríbeme.</p>
+        <div class="actions">
+          <a class="btn dark" href={`mailto:${site.email}`}><span class="mono">@</span> {site.email}</a>
+          <a class="btn light" href={site.linkedin} rel="me">LinkedIn <span class="arr">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© {new Date().getFullYear()} {profile.name} · {profile.location}</p>
+  </footer>
+
+  <script is:inline>
+    (function () {
+      var titles = { study: ['Panel del estudio', 'Ejemplo ilustrativo'], ai: ['Copiloto clínico', 'Ejemplo ilustrativo'], hosp: ['Coordinación de traslados', 'Ejemplo ilustrativo'] };
+      document.querySelectorAll('.tabs button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          document.querySelectorAll('.tabs button').forEach(function (x) { x.setAttribute('aria-selected', x === b); });
+          document.querySelectorAll('.view').forEach(function (v) { v.classList.toggle('on', v.dataset.view === b.dataset.v); });
+          document.getElementById('bar-t').textContent = titles[b.dataset.v][0];
+        });
+      });
+      var rvs = document.querySelectorAll('.rv');
+      if ('IntersectionObserver' in window) {
+        var ro = new IntersectionObserver(function (en) {
+          en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); ro.unobserve(x.target); } });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        rvs.forEach(function (el) { ro.observe(el); });
+      } else rvs.forEach(function (el) { el.classList.add('in'); });
+      var frame = document.querySelector('.frame');
+      function onScroll() { var p = Math.min(1, Math.max(0, window.scrollY / 420)); frame.style.setProperty('--tilt', (16 * (1 - p)) + 'deg'); frame.style.setProperty('--sc', 0.94 + 0.06 * p); }
+      window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    })();
+  </script>
 </Base>
 
 <style>
-  .top { padding: 0; overflow: hidden; }
-  .cover { position: relative; height: 150px; background: linear-gradient(120deg, #0f3d3e, #0f6b63 55%, #12a594); }
-  .cover svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .cover path { fill: none; stroke: rgba(255,255,255,.35); stroke-width: 3; vector-effect: non-scaling-stroke; }
-  .code { position: absolute; right: 1.25rem; bottom: .8rem; color: rgba(255,255,255,.85); font: 600 .9rem ui-monospace, Consolas, monospace; }
-  .id { padding: 0 1.5rem 1.4rem; }
-  .avatar { position: relative; z-index: 1; display: grid; place-items: center; width: 132px; height: 132px; margin-top: -72px; border-radius: 50%; border: 4px solid var(--card); background: #0f3d3e; color: #e8f3f1; font-size: 2.6rem; font-weight: 800; object-fit: cover; }
-  h1 { font-size: 1.6rem; margin-top: .6rem; }
-  .headline { margin: .25rem 0 .35rem; font-size: 1.05rem; }
-  .orgs { display: flex; gap: 1rem; flex-wrap: wrap; margin: .5rem 0 0; font-weight: 600; }
-  .actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1rem; }
-  .card p { margin: 0 0 .75rem; }
-  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: .9rem; }
-  .head h2 { font-size: 1.2rem; }
-  .grid2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .75rem; }
-  .list { display: grid; gap: .75rem; }
-  .timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
-  .timeline > li { display: grid; grid-template-columns: 48px 1fr; gap: .9rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--line); }
-  .timeline > li:last-child { border-bottom: 0; padding-bottom: 0; }
-  .timeline h3 { font-size: 1rem; }
-  .timeline p { margin: .1rem 0; }
-  .dot { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 8px; background: var(--chip); color: var(--accent); font-weight: 800; }
-  .desc { margin: .5rem 0; padding-left: 1.1rem; font-size: .92rem; }
-  .desc li { margin: .2rem 0; }
-  .sub { font-size: .95rem; margin: 1rem 0 .6rem; color: var(--muted); }
-  .sub:first-of-type { margin-top: 0; }
-  .proj { border: 1px solid var(--line); border-radius: 10px; padding: .9rem; display: grid; gap: .4rem; align-content: start; }
-  .proj h4 { margin: 0; font-size: 1rem; }
-  .proj p { margin: 0; }
-  .research { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
-  .research li div { display: flex; gap: .6rem; align-items: baseline; flex-wrap: wrap; }
-  .research p { margin: .1rem 0 0; }
-  .role { color: var(--accent); font-weight: 600; }
-  .plain { list-style: none; padding: 0; margin: 0; display: grid; gap: .8rem; }
-  .skillgroup + .skillgroup { margin-top: .4rem; }
+  /* NAV */
+  .nav { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 50; width: min(760px, calc(100% - 24px));
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 16px; border-radius: 14px;
+    background: rgba(42,19,9,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.08); }
+  .brand { white-space: nowrap; color: #fff; font-weight: 600; letter-spacing: -.03em; display: flex; align-items: center; gap: 8px; text-decoration: none; }
+  .brand i { width: 18px; height: 18px; border-radius: 5px; background: linear-gradient(135deg, #fff 0%, #ffd2b8 45%, #ff7a3a 100%); }
+  .links { display: flex; gap: 20px; }
+  .links a { white-space: nowrap; color: rgba(255,255,255,.86); text-decoration: none; font-size: .94rem; }
+  .links a:hover { color: #fff; }
+  .cta-s { background: #fff; color: var(--ink); text-decoration: none; font-weight: 500; font-size: .88rem; padding: 8px 12px; border-radius: 10px; }
+  @media (max-width: 680px) { .links { display: none; } }
+
+  /* HERO */
+  .hero { position: relative; padding: 170px 0 0; color: #fff6ef; overflow: hidden;
+    background: linear-gradient(180deg, #1f0d05 0%, #3a1608 18%, #7a2a0c 36%, #d94c12 52%, #ff7a3a 62%, #ffc9a6 76%, #f8f4ee 90%); }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 6px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); font-size: .88rem; color: rgba(255,255,255,.82); }
+  .pill b { white-space: nowrap; background: #fff; color: var(--ink); border-radius: 999px; padding: 2px 9px; font-weight: 600; font-size: .8rem; }
+  .hero h1 { font-size: clamp(2.8rem, 7vw, 5.25rem); margin: 22px auto 0; max-width: 900px; color: #fff6ef; letter-spacing: -.045em; }
+  .hero .sub { color: rgba(255,246,239,.84); }
+  .hero .sub strong { color: #fff; font-weight: 600; }
+  .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
+
+  .tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 14px; background: rgba(255,255,255,.35); border: 1px solid rgba(255,255,255,.5); backdrop-filter: blur(8px); margin-top: 70px; }
+  .tabs button { border: 0; background: transparent; font: inherit; font-size: .95rem; color: var(--ink-2); padding: 8px 14px; border-radius: 10px; cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .frame { margin: 26px auto 0; max-width: 980px; border-radius: 26px 26px 0 0; background: #fffaf5; border: 10px solid #fff; border-bottom: 0;
+    box-shadow: 0 -10px 60px rgba(120,40,10,.18); overflow: hidden; color: var(--ink); text-align: left;
+    transform: perspective(1400px) rotateX(var(--tilt, 0deg)) scale(var(--sc, 1)); transform-origin: 50% 100%; }
+  .app-bar { display: flex; justify-content: space-between; padding: 14px 22px; border-bottom: 1px solid var(--line); font-size: .88rem; }
+  .app-bar span { color: var(--ink-3); }
+  .view { display: none; padding: 22px; min-height: 340px; }
+  .view.on { display: grid; }
+  .v-split { grid-template-columns: 1.3fr 1fr; gap: 18px; }
+  .stack { display: grid; gap: 18px; align-content: start; }
+  .panel { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+  .panel h4 { font-size: .82rem; font-weight: 500; color: var(--ink-3); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+  .stop { display: grid; grid-template-columns: 52px 1fr auto; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); font-size: .9rem; }
+  .stop:first-of-type { border-top: 0; }
+  .t { font-family: var(--mono); color: var(--ink-3); font-size: .82rem; }
+  .tag { font-size: .74rem; padding: 3px 8px; border-radius: 999px; font-weight: 500; white-space: nowrap; }
+  .tag.ok { background: #e6f5ec; color: var(--ok); }
+  .tag.wait { background: #fff0e0; color: var(--wait); }
+  .tag.new { background: #ffe8dd; color: var(--accent-2); }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; }
+  .kpis div { padding: 14px; border-right: 1px solid var(--line); }
+  .kpis div:last-child { border-right: 0; }
+  .kpis small { color: var(--ink-3); font-size: .78rem; }
+  .kpis b { display: block; font-size: 1.6rem; letter-spacing: -.03em; font-weight: 600; }
+  .bars-mini { display: flex; align-items: flex-end; gap: 8px; height: 100px; margin-top: 8px; }
+  .bars-mini i { flex: 1; background: #efe4da; border-radius: 6px 6px 2px 2px; }
+  .bars-mini i.hi { background: var(--accent); }
+  .days { display: flex; gap: 8px; font-size: .72rem; color: var(--ink-3); margin-top: 6px; }
+  .days span { flex: 1; text-align: center; }
+  .lbl { font-size: .76rem; color: var(--ink-3); margin-top: 10px; text-transform: uppercase; letter-spacing: .04em; }
+  .sum { list-style: none; margin-top: 4px; }
+  .sum li { font-size: .9rem; padding: 4px 0 4px 16px; position: relative; }
+  .sum li::before { content: ""; position: absolute; left: 2px; top: 12px; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
+  .sum.warn li::before { background: var(--accent); }
+  .field { border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; font-size: .88rem; margin-top: 8px; background: #fffdfa; display: flex; justify-content: space-between; gap: 10px; }
+  .field span { color: var(--ink-3); }
+  @media (max-width: 760px) { .pill { font-size: .8rem; } .hero h1 { font-size: 2.6rem; } .view { padding: 14px; } .stop { grid-template-columns: 44px 1fr; font-size: .85rem; } .stop .tag { grid-column: 2; justify-self: start; } .v-split { grid-template-columns: 1fr; } .tabs { flex-wrap: wrap; justify-content: center; } }
+
+  /* ACERCA */
+  .about { max-width: 860px; }
+  .eyebrow { font-size: .8rem; color: var(--accent-2); letter-spacing: .04em; text-transform: uppercase; }
+  .about h2 { margin-top: 10px; }
+  .about-txt { margin-top: 22px; display: grid; gap: 14px; font-size: 1.12rem; }
+  .facts { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 40px; border-top: 1px solid var(--line); }
+  .facts li { padding: 20px 20px 0 0; }
+  .facts b { display: block; font-size: 2.4rem; font-weight: 600; letter-spacing: -.05em; line-height: 1; }
+  .facts span { color: var(--ink-2); font-size: .92rem; }
+  @media (max-width: 640px) { .facts { grid-template-columns: 1fr; } }
+  section.tight { padding-top: 40px; }
+
+  /* FEATURE ROWS */
+  .feat { display: grid; gap: 16px; margin-top: 56px; }
+  .row-f { display: grid; grid-template-columns: 1fr 1fr; padding: 6px; }
+  .row-f.flip .vis { order: 2; }
+  .vis { border-radius: 18px; min-height: 340px; display: flex; align-items: center; justify-content: center; padding: 30px; position: relative; overflow: hidden; }
+  .vis.peach { background: radial-gradient(400px 260px at 50% 120%, rgba(255,110,50,.35), transparent 70%), linear-gradient(180deg, #fff1e6, #ffd9bf); }
+  .vis.ember { background: radial-gradient(420px 260px at 50% 115%, rgba(255,90,31,.55), transparent 70%), linear-gradient(180deg, #3a1709, #1f0d05); }
+  .txt { padding: 40px 46px; display: flex; flex-direction: column; justify-content: center; }
+  .txt h3 { font-size: 1.8rem; letter-spacing: -.035em; line-height: 1.1; }
+  .txt p { margin-top: 12px; font-size: 1.05rem; }
+  .txt ul { list-style: none; margin-top: 16px; }
+  .txt li { padding: 4px 0 4px 22px; position: relative; color: var(--ink-2); }
+  .txt li::before { content: ""; position: absolute; left: 2px; top: 12px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .mini { background: #fff; border-radius: 16px; box-shadow: 0 16px 40px rgba(80,25,5,.16); width: 100%; max-width: 360px; padding: 16px; font-size: .88rem; }
+  .mini h6 { font-size: .8rem; font-weight: 500; color: var(--ink-3); display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .phone { width: 260px; border-radius: 34px; background: var(--ink); padding: 10px; box-shadow: 0 20px 50px rgba(60,20,5,.25); }
+  .scr { border-radius: 26px; background: #fffaf5; overflow: hidden; }
+  .notch { width: 80px; height: 20px; background: var(--ink); border-radius: 0 0 12px 12px; margin: 0 auto; }
+  .in { padding: 12px 16px 18px; }
+  .in h5 { font-size: 1.1rem; letter-spacing: -.02em; font-weight: 600; }
+  .in small { color: var(--ink-3); }
+  .job { border: 1px solid var(--line); border-radius: 12px; padding: 10px; margin-top: 10px; font-size: .84rem; background: #fff; }
+  .job b { display: block; }
+  .job .row { display: flex; gap: 6px; margin-top: 8px; }
+  .job .row span { flex: 1; text-align: center; background: #f4ece4; border-radius: 8px; padding: 6px 0; font-size: .75rem; }
+  .job .row span.go { background: var(--ink); color: #fff; }
+  .send { margin-top: 14px; background: var(--accent); color: #fff; border-radius: 10px; padding: 9px; text-align: center; font-weight: 500; font-size: .9rem; }
+  @media (max-width: 860px) { .row-f { grid-template-columns: 1fr; } .row-f.flip .vis { order: 0; } .txt { padding: 28px 22px; } }
+
+  /* PROYECTOS */
+  .hair { display: grid; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; margin-top: 56px; }
+  .hair > article { padding: 26px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; transition: background .2s; }
+  .hair > article:hover { background: #fff; }
+  .grid4 { grid-template-columns: repeat(4, 1fr); }
+  .grid4 > article { border-bottom: 0; }
+  .grid4 > article:last-child { border-right: 0; }
+  .grid4 .chips { margin-top: auto; padding-top: 6px; }
+  .n { font-size: .78rem; color: var(--accent-2); }
+  .research { grid-template-columns: repeat(7, 1fr); margin-top: 16px; }
+  .research > article { border-bottom: 0; padding: 20px 18px; gap: 4px; }
+  .research > article:last-child { border-right: 0; }
+  .research h3 { font-size: 1.05rem; }
+  .research a { text-decoration: none; }
+  .research a:hover { color: var(--accent-2); }
+  @media (max-width: 1000px) { .research { grid-template-columns: repeat(3, 1fr); } .research > article { border-bottom: 1px solid var(--line); } }
+  .rh { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .rh a { text-decoration: none; }
+  .rh a:hover { color: var(--accent-2); }
+  .role { font-size: .78rem; color: var(--accent-2); }
+  .hair p { font-size: .95rem; }
+  @media (max-width: 1000px) { .grid4 { grid-template-columns: 1fr 1fr; } .grid4 > article:nth-child(2n) { border-right: 0; } .grid4 > article { border-bottom: 1px solid var(--line); } }
+  @media (max-width: 640px) { .grid4, .research { grid-template-columns: 1fr; } .hair > article { border-right: 0 !important; } }
+
+  /* EXPERIENCIA */
+  .timeline { list-style: none; margin-top: 56px; padding: 10px 34px; }
+  .timeline > li { display: grid; grid-template-columns: 170px 1fr; gap: 24px; padding: 26px 0; border-top: 1px solid var(--line); }
+  .timeline > li:first-child { border-top: 0; }
+  .when { font-size: .82rem; color: var(--ink); }
+  .when span { color: var(--ink-3); }
+  .org { margin-top: 4px; }
+  .desc { margin: 12px 0 4px; padding-left: 18px; color: var(--ink-2); font-size: .96rem; }
+  .desc li { margin: 4px 0; }
+  .timeline .chips { margin-top: 12px; }
+  @media (max-width: 640px) { .timeline { padding: 6px 20px; } .timeline > li { grid-template-columns: 1fr; gap: 6px; } }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  @media (max-width: 760px) { .duo { grid-template-columns: 1fr; } }
+  .pad { padding: 28px 30px; }
+  .list { list-style: none; margin-top: 10px; }
+  .list li { padding: 12px 0; border-top: 1px solid var(--line); display: grid; gap: 2px; }
+  .list li:first-child { border-top: 0; }
+  .list span { color: var(--ink-3); font-size: .9rem; }
+  .skills { margin-top: 16px; }
+  .chips.big { margin-top: 14px; }
+  .chips.big li { font-size: .88rem; padding: 6px 12px; }
+  .sk { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 14px; }
+  .sk h3 { font-size: 1rem; margin-bottom: 10px; }
+  @media (max-width: 760px) { .sk { grid-template-columns: 1fr; } }
+
+  /* FAQ */
+  .narrow { max-width: 860px; }
+  .faq { margin-top: 48px; padding: 8px 30px; }
+  details { border-top: 1px solid var(--line); padding: 18px 0; }
+  details:first-child { border-top: 0; }
+  summary { cursor: pointer; font-weight: 600; font-size: 1.08rem; letter-spacing: -.01em; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--accent); font-weight: 400; font-size: 1.4rem; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details p { margin-top: 10px; }
+
+  /* CIERRE */
+  .close { padding: 130px 0 70px; text-align: center; overflow: hidden; }
+  .close h2 { font-size: clamp(3rem, 9vw, 7rem); letter-spacing: -.055em; line-height: .95; }
+  .ghost { font-size: clamp(2.6rem, 9vw, 7rem); font-weight: 600; letter-spacing: -.055em; line-height: .95; color: rgba(255,90,31,.1); margin-top: 6px; white-space: nowrap; }
+  footer { padding: 30px 0 50px; text-align: center; color: var(--ink-3); font-size: .85rem; }
+  footer p { color: inherit; }
 </style>

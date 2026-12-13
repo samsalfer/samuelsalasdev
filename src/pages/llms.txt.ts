@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { site, profile, experience, education, projects, skills, honors } from '../data/profile';
+import { site, profile, experience, education, projects, skills, honors, services, faq } from '../data/profile';
 
 // /llms.txt: resumen en texto plano para asistentes de IA (https://llmstxt.org)
 export const GET: APIRoute = () => {
@@ -13,9 +13,7 @@ export const GET: APIRoute = () => {
     `Contacto: ${site.email} · LinkedIn: ${site.linkedin}`,
     '',
     '## Servicios',
-    '- Apps de seguimiento de pacientes y recogida de ePROs para estudios clínicos',
-    '- IA privada y local en entornos sanitarios (los datos no salen del centro)',
-    '- Desarrollo de productos digitales de salud',
+    ...services.map((sv) => `- ${sv.name}: ${sv.summary}`),
     '',
     '## Experiencia',
     ...experience.map((e) => `- ${e.role}, ${e.org} (${e.start} – ${e.end})${e.skills.length ? `. ${e.skills.join(', ')}` : ''}`),
@@ -29,6 +27,8 @@ export const GET: APIRoute = () => {
     '## Reconocimientos',
     ...honors.map((h) => `- ${h.title}: ${h.detail}`),
     '',
+    '## Preguntas frecuentes',
+    ...faq.flatMap((f) => [`### ${f.q}`, f.a, '']),
     '## Aptitudes',
     ...Object.entries(skills).map(([g, l]) => `- ${g}: ${l.join(', ')}`),
     '',

@@ -6,16 +6,9 @@ interface Props {
   description: string;
   path?: string;
   jsonLd?: object;
-  ogType?: string;
 }
-const { title, description, path = '/', jsonLd, ogType = 'website' } = Astro.props;
+const { title, description, path = '/', jsonLd } = Astro.props;
 const canonical = new URL(path, site.url).href;
-const nav = [
-  { href: '/', label: 'Perfil' },
-  { href: '/#proyectos', label: 'Proyectos' },
-  { href: '/#contacto', label: 'Contacto' },
-];
-const current = Astro.url.pathname;
 ---
 <!doctype html>
 <html lang="es">
@@ -26,80 +19,65 @@ const current = Astro.url.pathname;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta property="og:type" content={ogType} />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="text/plain" title="Resumen para asistentes de IA" href="/llms.txt" />
+    <meta name="author" content={profile.name} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content={profile.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="es_ES" />
-    <meta name="theme-color" content="#0f6b63" />
+    <meta property="og:image" content={new URL('/og.png', site.url).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="profile:first_name" content="Samuel" />
+    <meta property="profile:last_name" content="Salas Fernández" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#1f0d05" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&family=Google+Sans+Code:wght@400;500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
-    <header class="topbar">
-      <div class="topbar-in">
-        <a href="/" class="brand" aria-label="Inicio">
-          <span class="logo">{profile.initials}</span>
-          <span class="brand-name">samuelsalas<span class="dim">.dev</span></span>
-        </a>
-        <nav aria-label="Principal">
-          {nav.map((n) => (
-            <a href={n.href} class:list={{ active: n.href === current || (n.href !== '/' && current.startsWith(n.href)) }}>{n.label}</a>
-          ))}
-        </nav>
-      </div>
-    </header>
     <slot />
-    <footer class="foot">
-      <p>
-        © {new Date().getFullYear()} {profile.name} · <a href={site.linkedin} rel="me">LinkedIn</a> ·
-        <a href={`mailto:${site.email}`}>{site.email}</a>
-      </p>
-    </footer>
   </body>
 </html>
 
 <style is:global>
   :root {
-    --bg: #f1f4f3; --card: #ffffff; --fg: #15201f; --muted: #5b6b69; --line: #dde5e3;
-    --accent: #0f6b63; --accent-2: #12a594; --chip: #e7f3f1; --radius: 12px;
-    --shadow: 0 0 0 1px var(--line);
+    --bg: #f8f4ee; --paper: #fffdfa; --ink: #1a0e08; --ink-2: rgba(26,14,8,.64); --ink-3: rgba(26,14,8,.44);
+    --line: rgba(26,14,8,.09); --accent: #ff5a1f; --accent-2: #e8470f; --ok: #1f8a4c; --wait: #c96a12;
+    --sans: "Google Sans Flex", "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "Google Sans Code", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --r: 22px; --wrap: 1120px;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0b1211; --card: #121c1b; --fg: #e4eeec; --muted: #9bb0ad; --line: #22302e;
-      --accent: #5cc8b8; --accent-2: #3fb8a6; --chip: #173230;
-    }
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  h1, h2, h3 { line-height: 1.2; margin: 0; }
-  .topbar { position: sticky; top: 0; z-index: 10; background: var(--card); border-bottom: 1px solid var(--line); }
-  .topbar-in { max-width: 1128px; margin: 0 auto; padding: .6rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-  .brand { display: flex; align-items: center; gap: .6rem; color: var(--fg); font-weight: 700; }
-  .brand:hover { text-decoration: none; }
-  .logo { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: var(--accent); color: #fff; font-size: .85rem; }
-  .dim { color: var(--muted); font-weight: 500; }
-  .topbar nav { display: flex; gap: .25rem; flex-wrap: wrap; }
-  .topbar nav a { color: var(--muted); padding: .4rem .7rem; border-radius: 8px; font-size: .92rem; font-weight: 600; }
-  .topbar nav a:hover { background: var(--chip); text-decoration: none; color: var(--fg); }
-  .topbar nav a.active { color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent); border-radius: 0; }
-  @media (max-width: 560px) { .brand-name { display: none; } }
-  .wrap { max-width: 1128px; margin: 1.5rem auto; padding: 0 1rem; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 1.5rem; align-items: start; }
-  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
-  .col { display: grid; gap: .75rem; }
-  .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.25rem 1.5rem; }
-  .card > h2 { font-size: 1.2rem; margin-bottom: .9rem; }
-  .muted { color: var(--muted); }
-  .small { font-size: .88rem; }
-  .chips { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: 0; list-style: none; }
-  .chips li, .chip { background: var(--chip); color: var(--accent); border-radius: 999px; padding: .2rem .65rem; font-size: .8rem; font-weight: 600; }
-  .btn { display: inline-flex; align-items: center; gap: .4rem; padding: .45rem 1rem; border-radius: 999px; font-weight: 700; font-size: .95rem; border: 1.5px solid var(--accent); }
-  .btn:hover { text-decoration: none; }
-  .btn.primary { background: var(--accent); color: #fff; }
-  @media (prefers-color-scheme: dark) { .btn.primary { color: #06211e; } }
-  .btn.ghost { color: var(--accent); }
-  .foot { text-align: center; color: var(--muted); font-size: .85rem; padding: 2rem 1rem 3rem; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  body { font-family: var(--sans); background: var(--bg); color: var(--ink); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-weight: 600; letter-spacing: -.035em; line-height: 1.06; }
+  h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
+  h3 { font-size: 1.3rem; letter-spacing: -.02em; line-height: 1.2; }
+  p { color: var(--ink-2); }
+  .mono { font-family: var(--mono); }
+  section { padding: 110px 0; }
+  .center { text-align: center; }
+  .sub { max-width: 640px; margin: 16px auto 0; font-size: 1.1rem; }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 20px; border-radius: 12px; font-weight: 500; font-size: 1rem; text-decoration: none; transition: transform .15s; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.dark { background: var(--ink); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+  .btn.dark .mono { color: rgba(255,255,255,.55); }
+  .btn.light { background: #fff; color: var(--ink); box-shadow: 0 1px 0 rgba(0,0,0,.05); }
+  .btn .arr { transition: transform .15s; }
+  .btn:hover .arr { transform: translateX(3px); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; }
+  .chips li { font-size: .78rem; background: #f4ece4; border-radius: 999px; padding: 4px 10px; color: var(--ink-2); }
+  .js .rv { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+  .js .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .js .rv { opacity: 1; transform: none; transition: none; } }
 </style>

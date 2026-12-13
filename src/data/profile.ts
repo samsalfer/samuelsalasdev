@@ -424,3 +424,41 @@ export const personLd = {
   award: honors.filter((h) => h.title.startsWith('Premio')).map((h) => h.title),
   sameAs: [site.linkedin],
 };
+
+export const services = [
+  {
+    name: 'Apps de seguimiento de pacientes y ePROs para estudios clínicos',
+    summary: 'Una app web instalable (PWA) con la identidad de tu estudio: cuestionarios PROM, recordatorios, integración con dispositivos y panel para el equipo investigador. Dentro del protocolo aprobado por el comité de ética.',
+  },
+  {
+    name: 'IA privada y local en entornos sanitarios',
+    summary: 'Modelos open source desplegados en tu propia infraestructura o en el navegador, para resumir, clasificar o responder sin que los datos clínicos salgan del centro.',
+  },
+  {
+    name: 'Desarrollo de productos digitales de salud',
+    summary: 'De la necesidad del profesional o del paciente a un producto que se pueda mantener: arquitectura, integración con los sistemas existentes y datos útiles para decidir.',
+  },
+];
+
+export const faq = [
+  {
+    q: '¿Quién es Samuel Salas Fernández?',
+    a: 'Ingeniero de software en Sevilla especializado en salud digital. Desde 2017 desarrolla software para investigación clínica y gestión hospitalaria en una unidad de innovación y análisis de datos sanitarios, y participa en proyectos europeos de espacios de datos como OHSIRIS, IDERHA y CARAMEL.',
+  },
+  {
+    q: '¿Qué es un ePRO y cómo se recoge en un estudio clínico?',
+    a: 'Un ePRO es un resultado reportado por el paciente (Patient-Reported Outcome) recogido en formato electrónico. Lo habitual es una app o web donde el paciente completa cuestionarios validados desde casa, en las fechas que marca el protocolo, y los datos llegan directamente al equipo investigador.',
+  },
+  {
+    q: '¿Hace falta una app distinta para cada estudio clínico?',
+    a: 'No. Una sola aplicación web progresiva (PWA) configurable sobre un único backend puede adoptar el nombre, los colores, los cuestionarios y las reglas de notificación de cada estudio, lo que reduce tiempo y coste de puesta en marcha.',
+  },
+  {
+    q: '¿Se puede usar IA en un hospital sin enviar datos a la nube?',
+    a: 'Sí. Se pueden ejecutar modelos open source en un servidor con GPU dentro de la red del hospital o modelos pequeños directamente en el navegador. Los datos no salen del centro, aunque eso no elimina el resto de requisitos: evaluación de impacto, ética, ciberseguridad y, si aplica, marcado CE como producto sanitario.',
+  },
+  {
+    q: '¿Cómo contactar con Samuel Salas?',
+    a: 'Por email en info@samuelsalas.dev o por LinkedIn en linkedin.com/in/samuelsalasf.',
+  },
+];
