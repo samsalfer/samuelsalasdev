@@ -2,9 +2,10 @@
 // Home mínima: identidad + JSON-LD. Edita estas constantes; el resto se genera.
 const name = 'Samuel Salas Fernández';
 const alias = 'Samu Salas';
-const title = 'Samuel Salas Fernández · Tecnología para investigación clínica';
+const tagline = 'Ingeniero de software | Creo productos digitales · HealthTech · IA';
+const title = `${name} · ${tagline}`;
 const description =
-  'Ingeniero de software especializado en tecnología para investigación clínica: seguimiento digital de pacientes, PROMs, datos de salud e IA privada.';
+  'Ingeniero de software. Creo productos digitales en salud (HealthTech) e inteligencia artificial.';
 const url = 'https://samuelsalas.dev/';
 const linkedin = 'https://www.linkedin.com/in/samuelsalasf/'; // REVISAR: confirma tu URL exacta
 const email = 'info@samuelsalas.dev';
@@ -19,7 +20,7 @@ const jsonLd = {
       alternateName: alias,
       url,
       email: `mailto:${email}`,
-      jobTitle: 'Ingeniero de software en salud digital',
+      jobTitle: 'Ingeniero de software',
       knowsAbout: [
         'Investigación clínica',
         'Patient-reported outcomes (PROMs)',
@@ -35,15 +36,15 @@ const jsonLd = {
     {
       '@type': 'ProfessionalService',
       '@id': `${url}#service`,
-      name: `${name} · Tecnología para investigación clínica`,
+      name: `${name} · HealthTech e IA`,
       url,
       founder: { '@id': `${url}#person` },
       areaServed: 'ES',
       inLanguage: 'es',
       serviceType: [
-        'Desarrollo de apps de seguimiento para estudios clínicos',
-        'Recogida e integración de PROMs',
-        'IA privada y local para sanidad',
+        'Desarrollo de productos digitales',
+        'Software para salud (HealthTech)',
+        'Inteligencia artificial aplicada',
       ],
     },
     {
@@ -95,11 +96,10 @@ const jsonLd = {
   <body>
     <main>
       <h1>{name}</h1>
-      <p class="tag">Tecnología para investigación clínica</p>
+      <p class="tag">{tagline}</p>
       <p>
-        Ingeniero de software. Desarrollo la capa técnica de estudios clínicos:
-        seguimiento digital de pacientes, recogida de PROMs e integración de datos de salud.
-        También implanto IA privada, que funciona sin sacar los datos de tu organización.
+        Ingeniero de software. Creo productos digitales en el sector salud
+        y aplico inteligencia artificial donde aporta valor real.
       </p>
       <p>Web completa en preparación.</p>
       <nav>
