@@ -105,10 +105,10 @@ export const projects: Project[] = [
     tags: ['ePRO', 'PWA', 'Seguimiento remoto'],
   },
   {
-    name: 'App de traslados para celadores',
+    name: 'App de traslados de pacientes',
     kind: 'producto',
-    outcome: 'Coordinación de traslados hospitalarios.',
-    summary: 'Integra el trabajo de los celadores en el ecosistema digital del hospital: tareas coordinadas, trazabilidad y datos, sin llamadas innecesarias. Presentada en el 30.º Congreso de SADECA.',
+    outcome: 'Todos los pacientes, desde cualquier zona del hospital.',
+    summary: 'Coordina el traslado de todos los pacientes del hospital, desde cualquier zona: tareas coordinadas, trazabilidad y datos, sin llamadas innecesarias. Presentada en el 30.º Congreso de SADECA.',
     tags: ['Gestión hospitalaria', 'Procesos'],
   },
   {
