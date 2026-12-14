@@ -17,9 +17,9 @@ export const cases = [
   {
     slug:'plataforma-estudios-clinicos-epro',
     label:'Producto · Salud digital',
-    title:'Más de 50 proyectos de investigación en una plataforma.',
+    title:'Más de 100 proyectos de investigación, con apps móviles para pacientes y web para profesionales.',
     heading:'Una aplicación configurable para recoger cuestionarios de pacientes',
-    intro:'Diseñé la arquitectura de una plataforma que da soporte a más de 50 proyectos de investigación. Una de sus piezas es una aplicación web que permite a los pacientes responder cuestionarios desde casa.',
+    intro:'Diseñé la arquitectura de una plataforma que da soporte a más de 100 proyectos de investigación. Incluye apps móviles para que los pacientes respondan cuestionarios desde casa y una web para los profesionales.',
     sections:[
       ['¿Qué cambia de un estudio a otro?', 'En un estudio de asma se puede preguntar por el control de los síntomas. En rehabilitación cardiaca interesa también el seguimiento del ejercicio. Cambian las preguntas, los plazos y los recordatorios. El mecanismo para presentar una tarea y registrar una respuesta se repite.'],
       ['Qué construí', 'Desarrollé una aplicación web instalable (PWA) conectada a un servidor común. El subdominio identifica el estudio y determina los menús, los cuestionarios y los avisos. El equipo investigador puede configurar formularios y paneles. Mi trabajo se centra en el software, las integraciones y la infraestructura.'],
