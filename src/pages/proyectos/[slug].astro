@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import {cases,casePath} from '../../data/cases';
+import {site,profile,personLd} from '../../data/profile';
+export function getStaticPaths(){
+  return cases.map((project,i)=>({params:{slug:project.slug},props:{project,next:cases[(i+1)%cases.length]}}));
+}
+const {project,next}=Astro.props;
+const path=casePath(project.slug);
+const url=new URL(path,site.url).href;
+const title=project.heading+' | Samuel Salas';
+const description=project.intro;
+const jsonLd={'@context':'https://schema.org','@graph':[
+  personLd,
+  {'@type':'Article','@id':url+'#article',headline:project.heading,description,url,mainEntityOfPage:url,
+    author:{'@id':personLd['@id']},inLanguage:'es',about:project.label,
+    ...(project.link?{citation:project.link}:{})}
+]};
+---
+<Base {title} {description} {path} {jsonLd}>
+<header class="wrap"><a class="brand" href="/"><span>&gt;_</span> Samuel Salas</a><a class="outline" href="#contacto">Contacto ↘</a></header>
+<main class="wrap story">
+  <article>
+    <a href="/#casos">← Proyectos</a>
+    <h1>{project.heading}</h1>
+    <p class="lead">{project.intro}</p>
+    <div class="identity author"><img src={profile.avatar} alt="" width="44" height="44"/><div><a href="/#trayectoria">{profile.name}</a><small>Ingeniero de software · Sevilla</small></div></div>
+    {project.sections.map(([question,answer])=><section><h2>{question}</h2><p>{answer}</p></section>)}
+    {project.link&&<a href={project.link}>{project.source} ↗</a>}
+  </article>
+  <div id="contacto"><h2>¿Te pasa algo parecido?</h2><p>Cuéntame qué proceso quieres cambiar y qué herramientas utilizas.</p>
+    <a class="button" href={'mailto:'+site.email+'?subject='+encodeURIComponent(project.topic)}>{site.email} ↗</a></div>
+  <div class="end"><a href={casePath(next.slug)}>Siguiente proyecto · {next.title} →</a></div>
+</main>
+</Base>

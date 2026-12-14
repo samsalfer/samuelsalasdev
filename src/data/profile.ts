@@ -9,16 +9,15 @@ export const site = {
 
 export const profile = {
   name: 'Samuel Salas Fernández',
-  alias: 'Samu Salas',
+  alias: 'Samuel Salas',
   initials: 'SS',
-  headline: 'Ingeniero de software | Creo productos digitales · HealthTech · IA',
+  headline: 'Ingeniero de software | Aplicaciones, automatización de procesos e IA local',
   location: 'Sevilla, Andalucía, España',
   current: 'Unidad de Innovación & Análisis de datos',
   education: 'Universidad de Sevilla',
-  // Pon una foto en /public/avatar.jpg y cambia esto a '/avatar.jpg'
-  avatar: null as string | null,
+  avatar: '/samuel.jpg',
   about: [
-    'Desarrollo productos digitales para salud e investigación clínica, con foco en aplicaciones que puedan mantenerse, reutilizarse y evolucionar.',
+    'Diseño y desarrollo plataformas para empresas y equipos de investigación. +10 años en innovación en salud.',
     'Trabajo en soluciones para recoger y gestionar información clínica, facilitar el seguimiento de pacientes y apoyar la investigación. Me interesa conectar las necesidades de profesionales y pacientes con decisiones concretas de producto y arquitectura.',
     'Exploro la IA aplicada al entorno sanitario, prestando atención a la privacidad, la integración y los límites de cada solución. Aquí comparto proyectos y aprendizajes sobre software, salud digital y construcción de producto.',
   ],
@@ -102,29 +101,22 @@ export const projects: Project[] = [
     name: 'PWA configurable para estudios clínicos',
     kind: 'producto',
     outcome: 'Una sola app para todos los estudios.',
-    summary: 'Una sola app y un único backend para todos los estudios. El subdominio decide nombre, colores, menús, cuestionarios y reglas de notificación. El paciente la instala desde el navegador y completa sus ePROs desde casa.',
+    summary: 'Una sola app y un único backend para todos los estudios. Según el subdominio cambian nombre, colores, menús, cuestionarios y reglas de notificación. El paciente la instala desde el navegador y completa sus ePROs desde casa.',
     tags: ['ePRO', 'PWA', 'Seguimiento remoto'],
   },
   {
     name: 'App de traslados para celadores',
     kind: 'producto',
-    outcome: 'Traslados coordinados, sin llamadas.',
+    outcome: 'Coordinación de traslados hospitalarios.',
     summary: 'Integra el trabajo de los celadores en el ecosistema digital del hospital: tareas coordinadas, trazabilidad y datos, sin llamadas innecesarias. Presentada en el 30.º Congreso de SADECA.',
     tags: ['Gestión hospitalaria', 'Procesos'],
   },
   {
     name: '“Diraia”, copiloto de resumen clínico',
     kind: 'producto',
-    outcome: 'Resumen de la historia en segundos.',
-    summary: 'Extensión de Chrome que captura la historia que ya está en pantalla y genera un resumen orientado a la consulta con Gemini Nano o un modelo local. Los datos no salen del entorno hospitalario.',
+    outcome: 'Prototipo experimental',
+    summary: 'Probé un modelo local en una extensión de Chrome para resumir texto clínico desde el navegador. Experimento sin uso asistencial.',
     tags: ['IA local', 'Chrome', 'Gemini Nano'],
-  },
-  {
-    name: 'Chatbot educativo para pacientes',
-    kind: 'producto',
-    outcome: 'Dudas resueltas en WhatsApp, 24/7.',
-    summary: 'Asistente en las apps y en WhatsApp que resuelve dudas sobre los materiales educativos, con BuilderBot y modelos de IA en local.',
-    tags: ['IA local', 'WhatsApp', 'Pacientes'],
   },
   {
     name: 'OHSIRIS',
@@ -416,13 +408,14 @@ export const personLd = {
   '@type': 'Person',
   '@id': `${site.url}#person`,
   name: profile.name,
+  image: new URL(profile.avatar, site.url).href,
   alternateName: profile.alias,
   url: site.url,
   email: `mailto:${site.email}`,
   jobTitle: 'Ingeniero de software',
   description: profile.about[0],
   address: { '@type': 'PostalAddress', addressLocality: 'Sevilla', addressRegion: 'Andalucía', addressCountry: 'ES' },
-  worksFor: { '@type': 'Organization', name: experience[0].org },
+  worksFor: { '@type': 'Organization', name: 'Hospital Universitario Virgen Macarena' },
   alumniOf: education.map((e) => ({ '@type': 'EducationalOrganization', name: e.school })),
   knowsAbout: [...Object.values(skills).flat(), 'Investigación clínica', 'Seguimiento digital de pacientes'],
   award: honors.filter((h) => h.title.startsWith('Premio')).map((h) => h.title),
@@ -431,28 +424,15 @@ export const personLd = {
 };
 
 export const services = [
-  {
-    name: 'Mejora de procesos y automatización de flujos de trabajo',
-    summary: 'Detecto dónde se pierde tiempo (llamadas, papel, hojas de cálculo, tareas repetidas) y lo convierto en flujos digitales con asignación automática, avisos y trazabilidad. Ejemplo: traslados de pacientes coordinados desde el móvil, sin llamadas.',
-  },
-  {
-    name: 'Apps de seguimiento de pacientes y ePROs para estudios clínicos',
-    summary: 'Una app web instalable (PWA) con la identidad de tu estudio: cuestionarios PROM, recordatorios, integración con dispositivos y panel para el equipo investigador. Dentro del protocolo aprobado por el comité de ética.',
-  },
-  {
-    name: 'IA privada y local para empresas y entornos sanitarios',
-    summary: 'Modelos open source desplegados en tu propia infraestructura o en el navegador, para resumir, clasificar o responder sin que los datos sensibles salgan de tu organización.',
-  },
-  {
-    name: 'Desarrollo de productos digitales',
-    summary: 'De la necesidad del equipo o del cliente a un producto que se pueda mantener: arquitectura, integración con los sistemas existentes y datos útiles para decidir.',
-  },
+  {name: 'Desarrollo de aplicaciones', summary: 'Construyo una primera versión que puedas probar con clientes. Por ejemplo, un portal donde cada cliente configura sus formularios sin pedir cambios al equipo técnico.'},
+  {name: 'Automatización de procesos', summary: 'Si tu equipo copia datos entre herramientas, conecto los sistemas y preparo un panel para gestionar las excepciones.'},
+  {name: 'IA local para empresas', summary: 'Si quieres clasificar o resumir documentos, pruebo un modelo local con ejemplos representativos y medimos los errores antes de integrarlo.'},
 ];
 
 export const faq = [
   {
     q: '¿Quién es Samuel Salas Fernández?',
-    a: 'Ingeniero de software en Sevilla con más de 10 años de experiencia en mejora de procesos, producto digital e IA aplicada. Desde 2017 desarrolla software para investigación clínica y gestión hospitalaria en una unidad de innovación y análisis de datos sanitarios, y participa en proyectos europeos de espacios de datos como OHSIRIS, IDERHA y CARAMEL.',
+    a: 'Ingeniero de software en Sevilla con más de 10 años de experiencia en mejora de procesos, producto digital e IA aplicada. Desde 2017 desarrolla software para investigación clínica y gestión hospitalaria en una unidad de innovación y análisis de datos sanitarios, y participa en proyectos nacionales y europeos como OHSIRIS, IDERHA y CARAMEL.',
   },
   {
     q: '¿Cómo se mejora un proceso con tecnología?',

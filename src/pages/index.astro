@@ -1,574 +1,104 @@
 ---
 import Base from '../layouts/Base.astro';
-import {
-  site, profile, experience, education, projects, skills, honors, services, faq, personLd,
-} from '../data/profile';
-
-const title = `${profile.name} · Ingeniero de software: procesos, producto e IA`;
-const description =
-  'Ingeniero de software en Sevilla. Mejora de procesos y automatización, producto digital e IA privada. Más de 10 años aplicando tecnología, con experiencia en salud e investigación clínica.';
-
-const products = projects.filter((p) => p.kind === 'producto');
-const research = projects.filter((p) => p.kind === 'investigación');
-
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'ProfilePage',
-      '@id': `${site.url}#profile`,
-      url: site.url,
-      name: title,
-      description,
-      inLanguage: 'es',
-      dateModified: new Date().toISOString(),
-      primaryImageOfPage: `${site.url}og.png`,
-      mainEntity: { '@id': `${site.url}#person` },
-      isPartOf: { '@id': `${site.url}#website` },
-    },
-    personLd,
-    {
-      '@type': 'ProfessionalService',
-      '@id': `${site.url}#service`,
-      name: `${profile.name} · Procesos, producto e IA`,
-      url: site.url,
-      image: `${site.url}og.png`,
-      email: site.email,
-      founder: { '@id': `${site.url}#person` },
-      provider: { '@id': `${site.url}#person` },
-      address: { '@type': 'PostalAddress', addressLocality: 'Sevilla', addressRegion: 'Andalucía', addressCountry: 'ES' },
-      areaServed: { '@type': 'Country', name: 'España' },
-      knowsLanguage: 'es',
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: 'Servicios',
-        itemListElement: services.map((sv) => ({
-          '@type': 'Offer',
-          itemOffered: { '@type': 'Service', name: sv.name, description: sv.summary, provider: { '@id': `${site.url}#person` } },
-        })),
-      },
-    },
-    {
-      '@type': 'ItemList',
-      '@id': `${site.url}#proyectos`,
-      name: `Proyectos de ${profile.name}`,
-      itemListElement: projects.map((p, i) => ({
-        '@type': 'ListItem',
-        position: i + 1,
-        item: {
-          '@type': p.kind === 'producto' ? 'SoftwareApplication' : 'ResearchProject',
-          name: p.name,
-          description: p.summary,
-          keywords: p.tags.join(', '),
-          ...(p.kind === 'producto' && { applicationCategory: 'HealthApplication', author: { '@id': `${site.url}#person` } }),
-          ...(p.link && { url: p.link }),
-        },
-      })),
-    },
-    {
-      '@type': 'FAQPage',
-      '@id': `${site.url}#faq`,
-      mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-    },
-    {
-      '@type': 'WebSite',
-      '@id': `${site.url}#website`,
-      url: site.url,
-      name: profile.name,
-      inLanguage: 'es',
-      publisher: { '@id': `${site.url}#person` },
-    },
-  ],
-};
-
-const nav = [
-  { href: '#servicios', label: 'Servicios' },
-  { href: '#casos', label: 'Casos' },
-  { href: '#como', label: 'Cómo trabajo' },
-  { href: '#preguntas', label: 'Preguntas' },
-];
+import {site,profile,experience,projects,services,personLd,honors,education} from '../data/profile';
+import {cases,casePath} from '../data/cases';
+const title='Samuel Salas Fernández | Desarrollo de software e IA en Sevilla';
+const description='Ingeniero de software en Sevilla. Desarrollo aplicaciones para empresas, automatizo procesos e integro IA local. Conoce mis proyectos en el Hospital Virgen Macarena.';
+const person={'@id':personLd['@id']};
+const jsonLd={'@context':'https://schema.org','@graph':[
+  {'@type':'ProfilePage','@id':site.url+'#profile',url:site.url,name:title,description,inLanguage:'es',mainEntity:person,
+    isPartOf:{'@id':site.url+'#website'},hasPart:cases.map(c=>({'@id':new URL(casePath(c.slug),site.url).href+'#article'}))},
+  {...personLd,makesOffer:services.map(s=>({'@type':'Offer',itemOffered:{'@type':'Service',name:s.name,description:s.summary,provider:person}}))},
+  {'@type':'WebSite','@id':site.url+'#website',url:site.url,name:profile.name,inLanguage:'es',publisher:person}
+]};
+const email=(topic:string)=>'mailto:'+site.email+'?subject='+encodeURIComponent(topic);
+const symbols=['M4 5h16v14H4z M4 9h16 M9 9v10','M3 6h13l-3-3m3 3-3 3M21 18H8l3 3m-3-3 3-3 M3 6v6m18 6v-6','M5 5h14v14H5z M9 9h6v6H9z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3'];
 ---
-<Base title={title} description={description} jsonLd={jsonLd}>
-  <script is:inline>document.documentElement.classList.add('js')</script>
-
-  <header class="nav">
-    <a class="brand" href="/"><i aria-hidden="true"></i>Samuel Salas</a>
-    <nav class="links" aria-label="Secciones">
-      {nav.map((n) => <a href={n.href}>{n.label}</a>)}
-    </nav>
-    <a class="cta-s" href={`mailto:${site.email}`}>Contactar</a>
-  </header>
-
-  <main>
-    <!-- HERO -->
-    <section class="hero center" aria-labelledby="h1">
-      <div class="wrap">
-        <p class="pill"><b>Procesos · Producto · IA</b> Ingeniero de software en Sevilla</p>
-        <h1 id="h1">Tecnología que hace fluir tus procesos</h1>
-        <p class="sub">
-          Soy <strong>{profile.name}</strong>. Convierto llamadas, papeles y tareas repetidas en flujos digitales, producto y automatización con IA.
-        </p>
-        <div class="actions">
-          <a class="btn dark" href={`mailto:${site.email}`}><span class="mono">@</span> Escríbeme</a>
-          <a class="btn light" href="#servicios">Qué hago <span class="arr">→</span></a>
-        </div>
-
-        <div class="tabs" role="tablist" aria-label="Ejemplos de trabajo">
-          <button role="tab" aria-selected="true" data-v="hosp">Procesos</button>
-          <button role="tab" aria-selected="false" data-v="ai">IA privada</button>
-          <button role="tab" aria-selected="false" data-v="study">Apps</button>
-        </div>
-        <div class="frame" aria-hidden="true">
-          <div class="app-bar"><b id="bar-t">Coordinación de traslados</b><span id="bar-s">Ejemplo ilustrativo</span></div>
-
-          <div class="view v-split" data-view="study">
-            <div class="panel">
-              <h4>Cuestionarios de hoy <span>ePRO</span></h4>
-              <div class="stop"><span class="t">P-014</span><span>EQ-5D-5L · Semana 4</span><span class="tag ok">Completado</span></div>
-              <div class="stop"><span class="t">P-022</span><span>PROMIS Fatiga</span><span class="tag ok">Completado</span></div>
-              <div class="stop"><span class="t">P-031</span><span>EQ-5D-5L · Basal</span><span class="tag wait">Recordatorio enviado</span></div>
-              <div class="stop"><span class="t">P-037</span><span>Diario de síntomas</span><span class="tag ok">Completado</span></div>
-              <div class="stop"><span class="t">P-040</span><span>Alta en el estudio</span><span class="tag new">Nuevo</span></div>
-            </div>
-            <div class="stack">
-              <div class="kpis">
-                <div><small>Pacientes</small><b>48</b></div>
-                <div><small>Adherencia</small><b>91 %</b></div>
-                <div><small>Papel</small><b>0</b></div>
-              </div>
-              <div class="panel">
-                <h4>Respuestas esta semana <span>PWA</span></h4>
-                <div class="bars-mini"><i style="height:55%"></i><i style="height:70%"></i><i style="height:48%"></i><i class="hi" style="height:92%"></i><i style="height:66%"></i></div>
-                <div class="days"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="view v-split" data-view="ai">
-            <div class="panel">
-              <h4>Resumen para la consulta <span class="tag ok">Modelo local</span></h4>
-              <p class="lbl">Problemas activos</p>
-              <ul class="sum"><li>HTA en tratamiento</li><li>DM2 con HbA1c 7,9 %</li><li>ERC estadio 3a</li></ul>
-              <p class="lbl">Alertas</p>
-              <ul class="sum warn"><li>Alergia a penicilina</li><li>Interacción: AINE + IECA</li></ul>
-              <p class="lbl">Pendiente</p>
-              <ul class="sum"><li>Revisar analítica de control</li></ul>
-            </div>
-            <div class="stack">
-              <div class="kpis">
-                <div><small>Datos fuera</small><b>0</b></div>
-                <div><small>APIs externas</small><b>0</b></div>
-                <div><small>Tiempo</small><b>8 s</b></div>
-              </div>
-              <div class="panel">
-                <h4>Dónde corre <span>infraestructura</span></h4>
-                <div class="field"><span>Navegador</span>Gemini Nano</div>
-                <div class="field"><span>Red del hospital</span>Servidor GPU · open source</div>
-                <div class="field"><span>Nube de terceros</span>—</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="view v-split on" data-view="hosp">
-            <div class="panel">
-              <h4>Traslados en curso <span>Celadores</span></h4>
-              <div class="stop"><span class="t">09:12</span><span>Urgencias → Planta 4</span><span class="tag ok">En curso</span></div>
-              <div class="stop"><span class="t">09:20</span><span>Planta 2 → Radiología</span><span class="tag ok">Asignado</span></div>
-              <div class="stop"><span class="t">09:25</span><span>Observación → Planta 6</span><span class="tag wait">Esperando cama</span></div>
-              <div class="stop"><span class="t">09:31</span><span>Quirófano → Reanimación</span><span class="tag new">Nuevo</span></div>
-            </div>
-            <div class="stack">
-              <div class="kpis">
-                <div><small>Llamadas</small><b>0</b></div>
-                <div><small>Trazabilidad</small><b>100 %</b></div>
-                <div><small>Papel</small><b>0</b></div>
-              </div>
-              <div class="panel">
-                <h4>Antes y ahora <span>mismo proceso</span></h4>
-                <div class="field"><span>Antes</span>Llamar, esperar, volver a llamar</div>
-                <div class="field"><span>Ahora</span>Tarea asignada en el móvil</div>
-                <div class="field"><span>Resultado</span>Datos de cada paso</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CIFRAS -->
-    <section class="proof" aria-label="En cifras">
-      <div class="wrap">
-        <ul class="facts rv">
-          <li><b>+10 años</b><span>aplicando tecnología a procesos reales</span></li>
-          <li><b>7</b><span>proyectos de investigación nacionales y europeos</span></li>
-          <li><b>Premio</b><span>Novartis-IESE a la excelencia en gestión</span></li>
-          <li><b>0</b><span>datos sensibles enviados a nubes de terceros</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- SERVICIOS -->
-    <section id="servicios" aria-labelledby="h-serv" class="tight">
-      <div class="wrap">
-        <div class="center rv">
-          <h2 id="h-serv">Qué puedo hacer por ti</h2>
-          <p class="sub">Tecnología aplicada donde tu equipo pierde tiempo.</p>
-        </div>
-        <div class="feat">
-          <article class="card row-f rv">
-            <div class="vis ember">
-              <div class="mini">
-                <h6>Traslado de paciente <span class="tag ok">sin llamadas</span></h6>
-                <div class="flow">
-                  <div><span class="mono">01</span>Planta pide el traslado</div>
-                  <div><span class="mono">02</span>Se asigna al celador libre</div>
-                  <div><span class="mono">03</span>Aviso en su móvil</div>
-                  <div class="on"><span class="mono">04</span>Hecho, con hora y trazabilidad</div>
-                </div>
-              </div>
-            </div>
-            <div class="txt">
-              <p class="n mono">MEJORA DE PROCESOS</p>
-              <h3>Menos llamadas, menos papel, menos Excel</h3>
-              <p>Ejemplo real: los traslados de pacientes de un hospital pasaron de coordinarse por teléfono a una app con tareas, avisos y datos de cada paso. Presentado en el 30.º Congreso de SADECA.</p>
-              <ul class="chips"><li>Automatización</li><li>Flujos de trabajo</li><li>Trazabilidad</li><li>Integración</li></ul>
-            </div>
-          </article>
-          <article class="card row-f flip rv">
-            <div class="vis peach">
-              <div class="phone"><div class="scr"><div class="notch"></div><div class="in">
-                <h5>Estudio CARDIO-26</h5><small>Tu cuestionario de hoy</small>
-                <div class="job"><b>¿Cómo te encuentras hoy?</b><div class="row"><span>Bien</span><span>Regular</span><span class="go">Mal</span></div></div>
-                <div class="job"><b>Dolor (0–10)</b><div class="row"><span>0–3</span><span class="go">4–6</span><span>7–10</span></div></div>
-                <div class="send">Enviar</div>
-              </div></div></div>
-            </div>
-            <div class="txt">
-              <p class="n mono">APPS · ESTUDIOS CLÍNICOS</p>
-              <h3>Tu estudio, en el móvil del paciente</h3>
-              <p>Apps de seguimiento y ePROs con la imagen de tu estudio, sin pasar por las tiendas de apps.</p>
-              <ul class="chips"><li>PWA</li><li>Cuestionarios PROM</li><li>Recordatorios</li><li>Panel del investigador</li></ul>
-            </div>
-          </article>
-          <article class="card row-f rv">
-            <div class="vis ember">
-              <div class="mini">
-                <h6>Asistente interno <span class="tag ok">local</span></h6>
-                <div class="field"><span>Modelo</span>Open source</div>
-                <div class="field"><span>Ubicación</span>Tu propia red</div>
-                <div class="field"><span>Datos enviados fuera</span>Ninguno</div>
-              </div>
-            </div>
-            <div class="txt">
-              <p class="n mono">IA PRIVADA</p>
-              <h3>IA en tu empresa, sin sacar los datos</h3>
-              <p>Resúmenes, clasificación y asistentes que corren en tu servidor o en el navegador.</p>
-              <ul class="chips"><li>LLMs open source</li><li>Servidor con GPU</li><li>Gemini Nano</li><li>RGPD</li></ul>
-            </div>
-          </article>
-          <article class="card row-f flip rv">
-            <div class="vis peach">
-              <div class="mini">
-                <h6>Del problema al uso real <span class="tag new">producto</span></h6>
-                <div class="field"><span>1 · Problema</span>Profesionales</div>
-                <div class="field"><span>2 · Prototipo</span>Validar rápido</div>
-                <div class="field"><span>3 · Integración</span>Sistemas existentes</div>
-                <div class="field"><span>4 · Mantenimiento</span>Años, no meses</div>
-              </div>
-            </div>
-            <div class="txt">
-              <p class="n mono">PRODUCTO DIGITAL</p>
-              <h3>De la idea a algo que tu equipo usa</h3>
-              <p>Productos que se integran con lo que ya tienes y se mantienen durante años.</p>
-              <ul class="chips"><li>Arquitectura</li><li>Integración</li><li>Trazabilidad</li><li>Datos para decidir</li></ul>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- CASOS -->
-    <section id="casos" aria-labelledby="h-casos" class="tight">
-      <div class="wrap">
-        <div class="center rv">
-          <h2 id="h-casos">Ya funcionando</h2>
-          <p class="sub">Productos en uso y proyectos de investigación en los que participo.</p>
-        </div>
-        <div class="hair grid4 rv">
-          {products.map((p) => (
-            <article>
-              <h3>{p.name}</h3>
-              <p class="out">{p.outcome}</p>
-              <ul class="chips">{p.tags.map((t) => <li>{t}</li>)}</ul>
-            </article>
-          ))}
-        </div>
-        <ul class="logos rv" aria-label="Proyectos de investigación">
-          {research.map((p) => (
-            <li title={p.summary}>{p.link ? <a href={p.link} rel="noopener">{p.name}</a> : p.name}</li>
-          ))}
-        </ul>
-      </div>
-    </section>
-
-    <!-- CÓMO TRABAJO -->
-    <section id="como" aria-labelledby="h-como" class="tight">
-      <div class="wrap">
-        <div class="center rv"><h2 id="h-como">Cómo trabajamos</h2></div>
-        <ol class="hair steps rv">
-          <li><span class="n mono">01</span><h3>Café</h3><p>Me cuentas el problema.</p></li>
-          <li><span class="n mono">02</span><h3>Prototipo</h3><p>Algo que se toca, rápido.</p></li>
-          <li><span class="n mono">03</span><h3>Piloto</h3><p>Con usuarios reales.</p></li>
-          <li><span class="n mono">04</span><h3>En marcha</h3><p>Integrado y mantenido.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- FAQ + TRAYECTORIA (plegado: visible para buscadores y agentes, sin cargar la vista) -->
-    <section id="preguntas" aria-labelledby="h-faq" class="tight">
-      <div class="wrap narrow">
-        <div class="center rv"><h2 id="h-faq">Preguntas frecuentes</h2></div>
-        <div class="card faq rv">
-          {faq.map((f) => (
-            <details>
-              <summary>{f.q}</summary>
-              <p>{f.a}</p>
-            </details>
-          ))}
-          <details id="trayectoria">
-            <summary>Trayectoria, formación y aptitudes</summary>
-            <h3 class="mini-h">Experiencia</h3>
-            <ul class="list">
-              {experience.map((e) => (
-                <li><b>{e.role} · {e.org}</b><span>{e.start} – {e.end}{e.type && ` · ${e.type}`}</span>{e.description && <span>{e.description.join(' ')}</span>}</li>
-              ))}
-            </ul>
-            <h3 class="mini-h">Formación</h3>
-            <ul class="list">{education.map((e) => <li><b>{e.degree}</b><span>{e.school} · {e.years}</span></li>)}</ul>
-            <h3 class="mini-h">Reconocimientos</h3>
-            <ul class="list">{honors.map((h) => <li><b>{h.title}</b><span>{h.detail}</span></li>)}</ul>
-            <h3 class="mini-h">Proyectos de investigación</h3>
-            <ul class="list">{research.map((p) => <li><b>{p.name} · {p.role}</b><span>{p.summary}</span></li>)}</ul>
-            <h3 class="mini-h">Aptitudes</h3>
-            <p>{Object.values(skills).flat().join(' · ')}</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- CIERRE -->
-    <section class="close" id="contacto" aria-labelledby="h-close">
-      <div class="wrap">
-        <h2 id="h-close">Empecemos<br />por un café</h2>
-        <p class="ghost" aria-hidden="true">procesos · datos · IA</p>
-        <div class="actions">
-          <a class="btn dark" href={`mailto:${site.email}`}><span class="mono">@</span> {site.email}</a>
-          <a class="btn light" href={site.linkedin} rel="me">LinkedIn <span class="arr">→</span></a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <p>© {new Date().getFullYear()} {profile.name} · {profile.location}</p>
-  </footer>
-
-  <script is:inline>
-    (function () {
-      var titles = { study: ['Panel del estudio', 'Ejemplo ilustrativo'], ai: ['Copiloto clínico', 'Ejemplo ilustrativo'], hosp: ['Coordinación de traslados', 'Ejemplo ilustrativo'] };
-      document.querySelectorAll('.tabs button').forEach(function (b) {
-        b.addEventListener('click', function () {
-          document.querySelectorAll('.tabs button').forEach(function (x) { x.setAttribute('aria-selected', x === b); });
-          document.querySelectorAll('.view').forEach(function (v) { v.classList.toggle('on', v.dataset.view === b.dataset.v); });
-          document.getElementById('bar-t').textContent = titles[b.dataset.v][0];
-        });
-      });
-      var rvs = document.querySelectorAll('.rv');
-      if ('IntersectionObserver' in window) {
-        var ro = new IntersectionObserver(function (en) {
-          en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); ro.unobserve(x.target); } });
-        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-        rvs.forEach(function (el) { ro.observe(el); });
-      } else rvs.forEach(function (el) { el.classList.add('in'); });
-      var frame = document.querySelector('.frame');
-      function onScroll() { var p = Math.min(1, Math.max(0, window.scrollY / 420)); frame.style.setProperty('--tilt', (16 * (1 - p)) + 'deg'); frame.style.setProperty('--sc', 0.94 + 0.06 * p); }
-      window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-    })();
-  </script>
+<Base {title} {description} {jsonLd}>
+<header class="wrap">
+  <a class="brand" href="#inicio"><span aria-hidden="true">&gt;_</span> Samuel Salas</a>
+  <nav aria-label="Principal"><a href="#servicios">Servicios</a><a href="#casos">Proyectos</a><a href="#trayectoria">Sobre mí</a></nav>
+  <a class="outline" href="#contacto">Contacto ↘</a>
+</header>
+<main id="inicio">
+<section class="hero wrap">
+  <div>
+    <div class="identity"><img src={profile.avatar} width="48" height="48" alt="Samuel Salas Fernández"/><div><strong>Samuel Salas Fernández</strong><small>Ingeniero de software · Sevilla</small></div></div>
+    <h1>Automatizo el trabajo que aún haces <em>a mano.</em></h1>
+    <p>Si tu equipo coordina tareas por teléfono o copia datos entre aplicaciones, desarrollo el software para conectar esas herramientas y seguir cada tarea de principio a fin.</p>
+    <div class="actions"><a class="button" href={email('Quiero automatizar un proceso')}>Cuéntame tu caso ↗</a><a href="#casos">Ver proyectos ↓</a></div>
+  </div>
+  <div class="demo" data-step="0">
+    <div class="bar"><span><i></i> Traslados</span><small>Demo interactiva</small></div>
+    <div class="map">
+      <svg viewBox="0 0 480 270" aria-hidden="true">
+        <defs>
+          <pattern id="grid" width="48" height="26" patternUnits="userSpaceOnUse"><path d="M0 13 24 0 48 13 24 26Z" fill="none" stroke="#203930" stroke-width=".65"/></pattern>
+          <g id="block" stroke="#487263" stroke-linejoin="round">
+            <path fill="#142e25" d="M0 0 69 37v28L0 28Z"/><path fill="#0b201a" d="M69 37 121 9v28L69 65Z"/>
+            <path fill="#244637" d="M0 0 52-28 121 9 69 37Z"/>
+            <path d="M0 14 69 51l52-28M14 8v27m14-20v28m14-20v27m14-20v27M86 28v28m17-38v28" fill="none"/>
+          </g>
+        </defs>
+        <rect width="480" height="270" fill="url(#grid)"/>
+        <g opacity=".65"><use href="#block" x="170" y="59"/><use href="#block" x="102" y="94"/><use href="#block" x="338" y="156"/><use href="#block" x="270" y="193"/></g>
+        <path class="route" d="M98 202 189 153 240 180 380 105" fill="none" stroke-width="3" stroke-dasharray="6 5"/>
+        <use href="#block" x="22" y="149"/><use href="#block" x="22" y="121"/><use href="#block" x="322" y="70"/>
+        <path fill="#75ffbf" d="m370 60 8-4 9 5 9-5 8 4-9 5 9 5-8 4-9-5-9 5-8-4 9-5Z"/>
+        <g fill="#0c1713" stroke="#6fffb8" stroke-width="3"><circle cx="98" cy="202" r="6"/><circle cx="380" cy="105" r="6"/></g>
+        <g id="dot" fill="#6fffb8"><circle r="16" opacity=".22"/><circle r="7"/></g>
+        <g fill="#dcf4e8" font-size="14" font-family="Consolas,monospace"><text x="54" y="233">Planta 3</text><text x="337" y="27">Radiología</text></g>
+      </svg>
+    </div>
+    <div class="state"><div aria-live="polite"><small>Solicitud #024</small><strong id="status">Pendiente</strong></div><button id="advance">Asignar traslado →</button></div>
+    <div class="progress"><span></span></div>
+    <a class="caption" href={casePath(cases[0].slug)}>La app que presenté en SADECA ↗</a>
+  </div>
+</section>
+<section class="wrap block" id="servicios">
+  <div class="label">01 / Servicios</div><h2>¿Qué necesita tu equipo?</h2>
+  <div class="grid">{services.map((s,i)=><div class="service">
+    <svg viewBox="0 0 24 24" width="30" height="30" stroke="currentColor" fill="none" stroke-width="1.5" aria-hidden="true"><path d={symbols[i]}/></svg>
+    <h3>{s.name}</h3><p>{s.summary}</p><a href={email(s.name)}>{['Hablar de mi producto','Conectar mis herramientas','Probar IA local'][i]} ↗</a>
+  </div>)}</div>
+</section>
+<section class="wrap block" id="casos">
+  <div class="label">02 / Proyectos</div><h2>Software desde dentro del hospital.</h2>
+  <p>+10 años en innovación en salud. Estos son cuatro problemas que he abordado con el equipo de innovación.</p>
+  {cases.map(c=><a class="case" href={casePath(c.slug)}><small>{c.label}</small><h3>{c.title}</h3><span aria-hidden="true">↗</span></a>)}
+  <details><summary>Otros proyectos de investigación</summary>{projects.filter(p=>p.kind==='investigación'&&p.name!=='OHSIRIS').map(p=><p><strong>{p.link?<a href={p.link}>{p.name} ↗</a>:p.name} · {p.role}</strong><br/>{p.summary}</p>)}</details>
+</section>
+<section class="wrap block about" id="trayectoria">
+  <img src={profile.avatar} alt="Samuel Salas" loading="lazy" width="280" height="280"/>
+  <div><div class="label">03 / Sobre mí</div><h2>Soy Samuel Salas.</h2>
+    <p>Estudié Ingeniería del Software en la Universidad de Sevilla. Hoy diseño aplicaciones, conecto sistemas y preparo la infraestructura donde se ejecutan.</p>
+    <p>Cuando me piden una app, suelo empezar con una pregunta. ¿Me enseñas cómo lo haces hoy? Ver a alguien trabajar diez minutos aclara más que una lista de funcionalidades.</p>
+    <a href={site.linkedin}>Conectar en LinkedIn ↗</a>
+    <details><summary>Trayectoria, formación y reconocimientos</summary>
+      {experience.map(e=><p>{e.org} · {e.role} · {e.start} – {e.end}</p>)}
+      {education.map(e=><p>{e.degree} · {e.school}</p>)}
+      {honors.map(h=><p>{h.title} · {h.detail}</p>)}
+    </details>
+  </div>
+</section>
+</main>
+<footer id="contacto"><section class="wrap block">
+  <div class="label">04 / Contacto</div><h2>¿Qué tarea te quita más tiempo?</h2>
+  <p>Escríbeme con un ejemplo de cómo lo hacéis hoy y qué os gustaría cambiar. Si ya tienes un producto en marcha, cuéntame dónde se atasca.</p>
+  <div class="actions"><a class="button" href={email('Proyecto de software')}>{site.email} ↗</a><a href={site.linkedin}>LinkedIn ↗</a></div>
+  <div class="end">{profile.name}<a href="#inicio">Volver arriba ↑</a></div>
+</section></footer>
 </Base>
-
-<style>
-  /* NAV */
-  .nav { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 50; width: min(760px, calc(100% - 24px));
-    display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 16px; border-radius: 14px;
-    background: rgba(42,19,9,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.08); }
-  .brand { white-space: nowrap; color: #fff; font-weight: 600; letter-spacing: -.03em; display: flex; align-items: center; gap: 8px; text-decoration: none; }
-  .brand i { width: 18px; height: 18px; border-radius: 5px; background: linear-gradient(135deg, #fff 0%, #ffd2b8 45%, #ff7a3a 100%); }
-  .links { display: flex; gap: 20px; }
-  .links a { white-space: nowrap; color: rgba(255,255,255,.86); text-decoration: none; font-size: .94rem; }
-  .links a:hover { color: #fff; }
-  .cta-s { background: #fff; color: var(--ink); text-decoration: none; font-weight: 500; font-size: .88rem; padding: 8px 12px; border-radius: 10px; }
-  @media (max-width: 680px) { .links { display: none; } }
-
-  /* HERO */
-  .hero { position: relative; padding: 170px 0 0; color: #fff6ef; overflow: hidden;
-    background: linear-gradient(180deg, #1f0d05 0%, #3a1608 18%, #7a2a0c 36%, #d94c12 52%, #ff7a3a 62%, #ffc9a6 76%, #f8f4ee 90%); }
-  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 6px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); font-size: .88rem; color: rgba(255,255,255,.82); }
-  .pill b { white-space: nowrap; background: #fff; color: var(--ink); border-radius: 999px; padding: 2px 9px; font-weight: 600; font-size: .8rem; }
-  .hero h1 { font-size: clamp(2.8rem, 7vw, 5.25rem); margin: 22px auto 0; max-width: 900px; color: #fff6ef; letter-spacing: -.045em; }
-  .hero .sub { color: rgba(255,246,239,.84); }
-  .hero .sub strong { color: #fff; font-weight: 600; }
-  .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
-
-  .tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 14px; background: rgba(255,255,255,.35); border: 1px solid rgba(255,255,255,.5); backdrop-filter: blur(8px); margin-top: 70px; }
-  .tabs button { border: 0; background: transparent; font: inherit; font-size: .95rem; color: var(--ink-2); padding: 8px 14px; border-radius: 10px; cursor: pointer; }
-  .tabs button[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
-  .frame { margin: 26px auto 0; max-width: 980px; border-radius: 26px 26px 0 0; background: #fffaf5; border: 10px solid #fff; border-bottom: 0;
-    box-shadow: 0 -10px 60px rgba(120,40,10,.18); overflow: hidden; color: var(--ink); text-align: left;
-    transform: perspective(1400px) rotateX(var(--tilt, 0deg)) scale(var(--sc, 1)); transform-origin: 50% 100%; }
-  .app-bar { display: flex; justify-content: space-between; padding: 14px 22px; border-bottom: 1px solid var(--line); font-size: .88rem; }
-  .app-bar span { color: var(--ink-3); }
-  .view { display: none; padding: 22px; min-height: 340px; }
-  .view.on { display: grid; }
-  .v-split { grid-template-columns: 1.3fr 1fr; gap: 18px; }
-  .stack { display: grid; gap: 18px; align-content: start; }
-  .panel { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
-  .panel h4 { font-size: .82rem; font-weight: 500; color: var(--ink-3); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
-  .stop { display: grid; grid-template-columns: 52px 1fr auto; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); font-size: .9rem; }
-  .stop:first-of-type { border-top: 0; }
-  .t { font-family: var(--mono); color: var(--ink-3); font-size: .82rem; }
-  .tag { font-size: .74rem; padding: 3px 8px; border-radius: 999px; font-weight: 500; white-space: nowrap; }
-  .tag.ok { background: #e6f5ec; color: var(--ok); }
-  .tag.wait { background: #fff0e0; color: var(--wait); }
-  .tag.new { background: #ffe8dd; color: var(--accent-2); }
-  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; }
-  .kpis div { padding: 14px; border-right: 1px solid var(--line); }
-  .kpis div:last-child { border-right: 0; }
-  .kpis small { color: var(--ink-3); font-size: .78rem; }
-  .kpis b { display: block; font-size: 1.6rem; letter-spacing: -.03em; font-weight: 600; }
-  .bars-mini { display: flex; align-items: flex-end; gap: 8px; height: 100px; margin-top: 8px; }
-  .bars-mini i { flex: 1; background: #efe4da; border-radius: 6px 6px 2px 2px; }
-  .bars-mini i.hi { background: var(--accent); }
-  .days { display: flex; gap: 8px; font-size: .72rem; color: var(--ink-3); margin-top: 6px; }
-  .days span { flex: 1; text-align: center; }
-  .lbl { font-size: .76rem; color: var(--ink-3); margin-top: 10px; text-transform: uppercase; letter-spacing: .04em; }
-  .sum { list-style: none; margin-top: 4px; }
-  .sum li { font-size: .9rem; padding: 4px 0 4px 16px; position: relative; }
-  .sum li::before { content: ""; position: absolute; left: 2px; top: 12px; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
-  .sum.warn li::before { background: var(--accent); }
-  .field { border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; font-size: .88rem; margin-top: 8px; background: #fffdfa; display: flex; justify-content: space-between; gap: 10px; }
-  .field span { color: var(--ink-3); }
-  @media (max-width: 760px) { .pill { font-size: .8rem; } .hero h1 { font-size: 2.6rem; } .view { padding: 14px; } .stop { grid-template-columns: 44px 1fr; font-size: .85rem; } .stop .tag { grid-column: 2; justify-self: start; } .v-split { grid-template-columns: 1fr; } .tabs { flex-wrap: wrap; justify-content: center; } }
-
-  /* CIFRAS */
-  .proof { padding: 90px 0 30px; }
-  .flow { display: grid; gap: 8px; margin-top: 4px; }
-  .flow div { border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; background: #fffdfa; display: flex; gap: 10px; align-items: center; }
-  .flow div span { color: var(--ink-3); font-size: .78rem; }
-  .flow div.on { border-color: rgba(31,138,76,.35); background: #effaf3; }
-  .facts { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
-  .facts li { padding: 22px 20px 0 0; }
-  .facts b { display: block; font-size: 2.4rem; font-weight: 600; letter-spacing: -.05em; line-height: 1; }
-  .facts span { color: var(--ink-2); font-size: .92rem; }
-  @media (max-width: 860px) { .facts { grid-template-columns: 1fr 1fr; gap: 0 10px; } }
-  section.tight { padding-top: 40px; }
-  .txt .chips { margin-top: 18px; }
-  .txt .chips li { padding: 5px 12px; font-size: .82rem; color: var(--ink-2); }
-  .txt .chips li::before { display: none; }
-  .out { color: var(--ink) !important; font-weight: 500; }
-  .logos { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 34px; margin-top: 34px; }
-  .logos li { font-weight: 600; font-size: 1.25rem; letter-spacing: -.02em; color: var(--ink-3); }
-  .logos a { text-decoration: none; }
-  .logos a:hover { color: var(--accent-2); }
-  .steps { list-style: none; grid-template-columns: repeat(4, 1fr); }
-  .steps > li { padding: 26px; border-right: 1px solid var(--line); }
-  .steps > li:last-child { border-right: 0; }
-  .steps h3 { margin-top: 8px; font-size: 1.25rem; }
-  .steps p { margin-top: 4px; font-size: .95rem; }
-  @media (max-width: 760px) { .steps { grid-template-columns: 1fr 1fr; } .steps > li:nth-child(2n) { border-right: 0; } .steps > li { border-bottom: 1px solid var(--line); } }
-  .mini-h { font-size: .8rem; color: var(--accent-2); text-transform: uppercase; letter-spacing: .04em; margin-top: 18px; font-weight: 500; }
-  .list li span + span { margin-top: 4px; }
-
-  /* FEATURE ROWS */
-  .feat { display: grid; gap: 16px; margin-top: 56px; }
-  .row-f { display: grid; grid-template-columns: 1fr 1fr; padding: 6px; }
-  .row-f.flip .vis { order: 2; }
-  .vis { border-radius: 18px; min-height: 340px; display: flex; align-items: center; justify-content: center; padding: 30px; position: relative; overflow: hidden; }
-  .vis.peach { background: radial-gradient(400px 260px at 50% 120%, rgba(255,110,50,.35), transparent 70%), linear-gradient(180deg, #fff1e6, #ffd9bf); }
-  .vis.ember { background: radial-gradient(420px 260px at 50% 115%, rgba(255,90,31,.55), transparent 70%), linear-gradient(180deg, #3a1709, #1f0d05); }
-  .txt { padding: 40px 46px; display: flex; flex-direction: column; justify-content: center; }
-  .txt h3 { font-size: 1.8rem; letter-spacing: -.035em; line-height: 1.1; }
-  .txt p { margin-top: 12px; font-size: 1.05rem; }
-  .txt ul { list-style: none; margin-top: 16px; }
-  .txt li { padding: 4px 0 4px 22px; position: relative; color: var(--ink-2); }
-  .txt li::before { content: ""; position: absolute; left: 2px; top: 12px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-  .mini { background: #fff; border-radius: 16px; box-shadow: 0 16px 40px rgba(80,25,5,.16); width: 100%; max-width: 360px; padding: 16px; font-size: .88rem; }
-  .mini h6 { font-size: .8rem; font-weight: 500; color: var(--ink-3); display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-  .phone { width: 260px; border-radius: 34px; background: var(--ink); padding: 10px; box-shadow: 0 20px 50px rgba(60,20,5,.25); }
-  .scr { border-radius: 26px; background: #fffaf5; overflow: hidden; }
-  .notch { width: 80px; height: 20px; background: var(--ink); border-radius: 0 0 12px 12px; margin: 0 auto; }
-  .in { padding: 12px 16px 18px; }
-  .in h5 { font-size: 1.1rem; letter-spacing: -.02em; font-weight: 600; }
-  .in small { color: var(--ink-3); }
-  .job { border: 1px solid var(--line); border-radius: 12px; padding: 10px; margin-top: 10px; font-size: .84rem; background: #fff; }
-  .job b { display: block; }
-  .job .row { display: flex; gap: 6px; margin-top: 8px; }
-  .job .row span { flex: 1; text-align: center; background: #f4ece4; border-radius: 8px; padding: 6px 0; font-size: .75rem; }
-  .job .row span.go { background: var(--ink); color: #fff; }
-  .send { margin-top: 14px; background: var(--accent); color: #fff; border-radius: 10px; padding: 9px; text-align: center; font-weight: 500; font-size: .9rem; }
-  @media (max-width: 860px) { .row-f { grid-template-columns: 1fr; } .row-f.flip .vis { order: 0; } .txt { padding: 28px 22px; } }
-
-  /* PROYECTOS */
-  .hair { display: grid; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; margin-top: 56px; }
-  .hair > article { padding: 26px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; transition: background .2s; }
-  .hair > article:hover { background: #fff; }
-  .grid4 { grid-template-columns: repeat(4, 1fr); }
-  .grid4 > article { border-bottom: 0; }
-  .grid4 > article:last-child { border-right: 0; }
-  .grid4 .chips { margin-top: auto; padding-top: 6px; }
-  .n { font-size: .78rem; color: var(--accent-2); }
-  .research { grid-template-columns: repeat(7, 1fr); margin-top: 16px; }
-  .research > article { border-bottom: 0; padding: 20px 18px; gap: 4px; }
-  .research > article:last-child { border-right: 0; }
-  .research h3 { font-size: 1.05rem; }
-  .research a { text-decoration: none; }
-  .research a:hover { color: var(--accent-2); }
-  @media (max-width: 1000px) { .research { grid-template-columns: repeat(3, 1fr); } .research > article { border-bottom: 1px solid var(--line); } }
-  .rh { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-  .rh a { text-decoration: none; }
-  .rh a:hover { color: var(--accent-2); }
-  .role { font-size: .78rem; color: var(--accent-2); }
-  .hair p { font-size: .95rem; }
-  @media (max-width: 1000px) { .grid4 { grid-template-columns: 1fr 1fr; } .grid4 > article:nth-child(2n) { border-right: 0; } .grid4 > article { border-bottom: 1px solid var(--line); } }
-  @media (max-width: 640px) { .grid4, .research { grid-template-columns: 1fr; } .hair > article { border-right: 0 !important; } }
-
-  .pad { padding: 28px 30px; }
-  .list { list-style: none; margin-top: 10px; }
-  .list li { padding: 12px 0; border-top: 1px solid var(--line); display: grid; gap: 2px; }
-  .list li:first-child { border-top: 0; }
-  .list span { color: var(--ink-3); font-size: .9rem; }
-  .skills { margin-top: 16px; }
-  .chips.big { margin-top: 14px; }
-  .chips.big li { font-size: .88rem; padding: 6px 12px; }
-  .sk { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 14px; }
-  .sk h3 { font-size: 1rem; margin-bottom: 10px; }
-  @media (max-width: 760px) { .sk { grid-template-columns: 1fr; } }
-
-  /* FAQ */
-  .narrow { max-width: 860px; }
-  .faq { margin-top: 48px; padding: 8px 30px; }
-  details { border-top: 1px solid var(--line); padding: 18px 0; }
-  details:first-child { border-top: 0; }
-  summary { cursor: pointer; font-weight: 600; font-size: 1.08rem; letter-spacing: -.01em; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; color: var(--accent); font-weight: 400; font-size: 1.4rem; line-height: 1; }
-  details[open] summary::after { content: "–"; }
-  details p { margin-top: 10px; }
-
-  /* CIERRE */
-  .close { padding: 130px 0 70px; text-align: center; overflow: hidden; }
-  .close h2 { font-size: clamp(3rem, 9vw, 7rem); letter-spacing: -.055em; line-height: .95; }
-  .ghost { font-size: clamp(2.6rem, 9vw, 7rem); font-weight: 600; letter-spacing: -.055em; line-height: .95; color: rgba(255,90,31,.1); margin-top: 6px; white-space: nowrap; }
-  footer { padding: 30px 0 50px; text-align: center; color: var(--ink-3); font-size: .85rem; }
-  footer p { color: inherit; }
-</style>
+<script>
+ const demo=document.querySelector<HTMLElement>('.demo')!;
+ const next=document.querySelector<HTMLButtonElement>('#advance')!;
+ const status=document.querySelector('#status')!;
+ const steps=[['Pendiente','Asignar traslado →'],['Asignado','Iniciar traslado →'],['En camino','Finalizar →'],['Completado','Reiniciar ↺']];
+ let i=0;
+ next.onclick=()=>{
+   i=(i+1)%steps.length;
+   demo.dataset.step=String(i);
+   status.textContent=steps[i][0];
+   next.textContent=steps[i][1];
+ };
+</script>
