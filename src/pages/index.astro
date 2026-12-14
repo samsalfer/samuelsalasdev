@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import {site,profile,experience,projects,services,personLd,honors,education} from '../data/profile';
 import {cases,casePath} from '../data/cases';
-const title='Samuel Salas Fernández | Desarrollo de software e IA en Sevilla';
+import figure from '../figures/llamada.svg?raw';
+const title='Samuel Salas | Desarrollo de software e IA en Sevilla';
 const description='Ingeniero de software en Sevilla. Desarrollo aplicaciones para empresas, automatizo procesos e integro IA local. Conoce mis proyectos en el Hospital Virgen Macarena.';
 const person={'@id':personLd['@id']};
 const jsonLd={'@context':'https://schema.org','@graph':[
@@ -28,30 +29,11 @@ const symbols=['M4 5h16v14H4z M4 9h16 M9 9v10','M3 6h13l-3-3m3 3-3 3M21 18H8l3 3
     <p>Si tu equipo coordina tareas por teléfono o copia datos entre aplicaciones, desarrollo el software para conectar esas herramientas y seguir cada tarea de principio a fin.</p>
     <div class="actions"><a class="button" href={email('Quiero automatizar un proceso')}>Cuéntame tu caso ↗</a><a href="#casos">Ver proyectos ↓</a></div>
   </div>
-  <div class="demo" data-step="0">
-    <div class="bar"><span><i></i> Traslados</span><small>Demo interactiva</small></div>
-    <div class="map">
-      <svg viewBox="0 0 480 270" aria-hidden="true">
-        <defs>
-          <pattern id="grid" width="48" height="26" patternUnits="userSpaceOnUse"><path d="M0 13 24 0 48 13 24 26Z" fill="none" stroke="#203930" stroke-width=".65"/></pattern>
-          <g id="block" stroke="#487263" stroke-linejoin="round">
-            <path fill="#142e25" d="M0 0 69 37v28L0 28Z"/><path fill="#0b201a" d="M69 37 121 9v28L69 65Z"/>
-            <path fill="#244637" d="M0 0 52-28 121 9 69 37Z"/>
-            <path d="M0 14 69 51l52-28M14 8v27m14-20v28m14-20v27m14-20v27M86 28v28m17-38v28" fill="none"/>
-          </g>
-        </defs>
-        <rect width="480" height="270" fill="url(#grid)"/>
-        <g opacity=".65"><use href="#block" x="170" y="59"/><use href="#block" x="102" y="94"/><use href="#block" x="338" y="156"/><use href="#block" x="270" y="193"/></g>
-        <path class="route" d="M98 202 189 153 240 180 380 105" fill="none" stroke-width="3" stroke-dasharray="6 5"/>
-        <use href="#block" x="22" y="149"/><use href="#block" x="22" y="121"/><use href="#block" x="322" y="70"/>
-        <path fill="#75ffbf" d="m370 60 8-4 9 5 9-5 8 4-9 5 9 5-8 4-9-5-9 5-8-4 9-5Z"/>
-        <g fill="#0c1713" stroke="#6fffb8" stroke-width="3"><circle cx="98" cy="202" r="6"/><circle cx="380" cy="105" r="6"/></g>
-        <g id="dot" fill="#6fffb8"><circle r="16" opacity=".22"/><circle r="7"/></g>
-        <g fill="#dcf4e8" font-size="14" font-family="Consolas,monospace"><text x="54" y="233">Planta 3</text><text x="337" y="27">Radiología</text></g>
-      </svg>
+  <div class="demo" data-phase="0">
+    <div class="figure iso" set:html={figure}/>
+    <div class="state"><div><strong id="status">Suena el teléfono</strong><small id="who">Alguien deja lo que está haciendo</small></div>
+      <div class="controls"><button type="button" id="ring">Otra llamada</button><button type="button" id="pause" aria-label="Pausar la animación">❚❚</button></div>
     </div>
-    <div class="state"><div aria-live="polite"><small>Solicitud #024</small><strong id="status">Pendiente</strong></div><button id="advance">Asignar traslado →</button></div>
-    <div class="progress"><span></span></div>
     <a class="caption" href={casePath(cases[0].slug)}>Todo el flujo del paciente, en varios hospitales ↗</a>
   </div>
 </section>
@@ -90,15 +72,5 @@ const symbols=['M4 5h16v14H4z M4 9h16 M9 9v10','M3 6h13l-3-3m3 3-3 3M21 18H8l3 3
 </section></footer>
 </Base>
 <script>
- const demo=document.querySelector<HTMLElement>('.demo')!;
- const next=document.querySelector<HTMLButtonElement>('#advance')!;
- const status=document.querySelector('#status')!;
- const steps=[['Pendiente','Asignar traslado →'],['Asignado','Iniciar traslado →'],['En camino','Finalizar →'],['Completado','Reiniciar ↺']];
- let i=0;
- next.onclick=()=>{
-   i=(i+1)%steps.length;
-   demo.dataset.step=String(i);
-   status.textContent=steps[i][0];
-   next.textContent=steps[i][1];
- };
+ import '../scripts/llamada';
 </script>
