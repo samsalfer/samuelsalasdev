@@ -432,23 +432,31 @@ export const personLd = {
 
 export const services = [
   {
+    name: 'Mejora de procesos y automatización de flujos de trabajo',
+    summary: 'Detecto dónde se pierde tiempo (llamadas, papel, hojas de cálculo, tareas repetidas) y lo convierto en flujos digitales con asignación automática, avisos y trazabilidad. Ejemplo: traslados de pacientes coordinados desde el móvil, sin llamadas.',
+  },
+  {
     name: 'Apps de seguimiento de pacientes y ePROs para estudios clínicos',
     summary: 'Una app web instalable (PWA) con la identidad de tu estudio: cuestionarios PROM, recordatorios, integración con dispositivos y panel para el equipo investigador. Dentro del protocolo aprobado por el comité de ética.',
   },
   {
-    name: 'IA privada y local en entornos sanitarios',
-    summary: 'Modelos open source desplegados en tu propia infraestructura o en el navegador, para resumir, clasificar o responder sin que los datos clínicos salgan del centro.',
+    name: 'IA privada y local para empresas y entornos sanitarios',
+    summary: 'Modelos open source desplegados en tu propia infraestructura o en el navegador, para resumir, clasificar o responder sin que los datos sensibles salgan de tu organización.',
   },
   {
-    name: 'Desarrollo de productos digitales de salud',
-    summary: 'De la necesidad del profesional o del paciente a un producto que se pueda mantener: arquitectura, integración con los sistemas existentes y datos útiles para decidir.',
+    name: 'Desarrollo de productos digitales',
+    summary: 'De la necesidad del equipo o del cliente a un producto que se pueda mantener: arquitectura, integración con los sistemas existentes y datos útiles para decidir.',
   },
 ];
 
 export const faq = [
   {
     q: '¿Quién es Samuel Salas Fernández?',
-    a: 'Ingeniero de software en Sevilla especializado en salud digital. Desde 2017 desarrolla software para investigación clínica y gestión hospitalaria en una unidad de innovación y análisis de datos sanitarios, y participa en proyectos europeos de espacios de datos como OHSIRIS, IDERHA y CARAMEL.',
+    a: 'Ingeniero de software en Sevilla con más de 10 años de experiencia en mejora de procesos, producto digital e IA aplicada. Desde 2017 desarrolla software para investigación clínica y gestión hospitalaria en una unidad de innovación y análisis de datos sanitarios, y participa en proyectos europeos de espacios de datos como OHSIRIS, IDERHA y CARAMEL.',
+  },
+  {
+    q: '¿Cómo se mejora un proceso con tecnología?',
+    a: 'Primero se observa el proceso real: quién pide qué, por qué canal y dónde se espera. Después se sustituyen las llamadas, el papel y las hojas de cálculo por un flujo digital con tareas asignadas, avisos automáticos y datos de cada paso. Se prueba con usuarios reales en un piloto y se integra con los sistemas que ya existen.',
   },
   {
     q: '¿Qué es un ePRO y cómo se recoge en un estudio clínico?',

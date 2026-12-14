@@ -4,9 +4,9 @@ import {
   site, profile, experience, education, projects, skills, honors, services, faq, personLd,
 } from '../data/profile';
 
-const title = `${profile.name} · Ingeniero de software en salud digital e IA`;
+const title = `${profile.name} · Ingeniero de software: procesos, producto e IA`;
 const description =
-  'Ingeniero de software en Sevilla. Productos digitales para salud e investigación clínica: seguimiento de pacientes, ePROs, espacios de datos e IA local y privada.';
+  'Ingeniero de software en Sevilla. Mejora de procesos y automatización, producto digital e IA privada. Más de 10 años aplicando tecnología, con experiencia en salud e investigación clínica.';
 
 const products = projects.filter((p) => p.kind === 'producto');
 const research = projects.filter((p) => p.kind === 'investigación');
@@ -21,7 +21,7 @@ const jsonLd = {
       name: title,
       description,
       inLanguage: 'es',
-      dateModified: new Date().toISOString().slice(0, 10),
+      dateModified: new Date().toISOString(),
       primaryImageOfPage: `${site.url}og.png`,
       mainEntity: { '@id': `${site.url}#person` },
       isPartOf: { '@id': `${site.url}#website` },
@@ -30,7 +30,7 @@ const jsonLd = {
     {
       '@type': 'ProfessionalService',
       '@id': `${site.url}#service`,
-      name: `${profile.name} · Software para salud e IA`,
+      name: `${profile.name} · Procesos, producto e IA`,
       url: site.url,
       image: `${site.url}og.png`,
       email: site.email,
@@ -103,25 +103,25 @@ const nav = [
     <!-- HERO -->
     <section class="hero center" aria-labelledby="h1">
       <div class="wrap">
-        <p class="pill"><b>HealthTech · IA</b> Ingeniero de software en Sevilla</p>
-        <h1 id="h1">Software para salud que llega al paciente</h1>
+        <p class="pill"><b>Procesos · Producto · IA</b> Ingeniero de software en Sevilla</p>
+        <h1 id="h1">Tecnología que hace fluir tus procesos</h1>
         <p class="sub">
-          Soy <strong>{profile.name}</strong>. Apps para pacientes, estudios clínicos e IA que no saca los datos del hospital.
+          Soy <strong>{profile.name}</strong>. Convierto llamadas, papeles y tareas repetidas en flujos digitales, producto y automatización con IA.
         </p>
         <div class="actions">
           <a class="btn dark" href={`mailto:${site.email}`}><span class="mono">@</span> Escríbeme</a>
-          <a class="btn light" href="#casos">Ver casos <span class="arr">→</span></a>
+          <a class="btn light" href="#servicios">Qué hago <span class="arr">→</span></a>
         </div>
 
         <div class="tabs" role="tablist" aria-label="Ejemplos de trabajo">
-          <button role="tab" aria-selected="true" data-v="study">Estudios clínicos</button>
-          <button role="tab" aria-selected="false" data-v="ai">IA local</button>
-          <button role="tab" aria-selected="false" data-v="hosp">Hospital</button>
+          <button role="tab" aria-selected="true" data-v="hosp">Procesos</button>
+          <button role="tab" aria-selected="false" data-v="ai">IA privada</button>
+          <button role="tab" aria-selected="false" data-v="study">Apps</button>
         </div>
         <div class="frame" aria-hidden="true">
-          <div class="app-bar"><b id="bar-t">Panel del estudio</b><span id="bar-s">Ejemplo ilustrativo</span></div>
+          <div class="app-bar"><b id="bar-t">Coordinación de traslados</b><span id="bar-s">Ejemplo ilustrativo</span></div>
 
-          <div class="view v-split on" data-view="study">
+          <div class="view v-split" data-view="study">
             <div class="panel">
               <h4>Cuestionarios de hoy <span>ePRO</span></h4>
               <div class="stop"><span class="t">P-014</span><span>EQ-5D-5L · Semana 4</span><span class="tag ok">Completado</span></div>
@@ -169,7 +169,7 @@ const nav = [
             </div>
           </div>
 
-          <div class="view v-split" data-view="hosp">
+          <div class="view v-split on" data-view="hosp">
             <div class="panel">
               <h4>Traslados en curso <span>Celadores</span></h4>
               <div class="stop"><span class="t">09:12</span><span>Urgencias → Planta 4</span><span class="tag ok">En curso</span></div>
@@ -181,12 +181,13 @@ const nav = [
               <div class="kpis">
                 <div><small>Llamadas</small><b>0</b></div>
                 <div><small>Trazabilidad</small><b>100 %</b></div>
-                <div><small>Espera media</small><b>6 min</b></div>
+                <div><small>Papel</small><b>0</b></div>
               </div>
               <div class="panel">
-                <h4>Traslados por hora <span>hoy</span></h4>
-                <div class="bars-mini"><i style="height:40%"></i><i style="height:62%"></i><i class="hi" style="height:88%"></i><i style="height:70%"></i><i style="height:52%"></i></div>
-                <div class="days"><span>8h</span><span>9h</span><span>10h</span><span>11h</span><span>12h</span></div>
+                <h4>Antes y ahora <span>mismo proceso</span></h4>
+                <div class="field"><span>Antes</span>Llamar, esperar, volver a llamar</div>
+                <div class="field"><span>Ahora</span>Tarea asignada en el móvil</div>
+                <div class="field"><span>Resultado</span>Datos de cada paso</div>
               </div>
             </div>
           </div>
@@ -198,10 +199,10 @@ const nav = [
     <section class="proof" aria-label="En cifras">
       <div class="wrap">
         <ul class="facts rv">
-          <li><b>+9 años</b><span>creando software en un hospital público</span></li>
+          <li><b>+10 años</b><span>aplicando tecnología a procesos reales</span></li>
           <li><b>7</b><span>proyectos de investigación nacionales y europeos</span></li>
-          <li><b>Premio</b><span>Novartis-IESE a la excelencia en gestión sanitaria</span></li>
-          <li><b>0</b><span>datos clínicos enviados a nubes de terceros</span></li>
+          <li><b>Premio</b><span>Novartis-IESE a la excelencia en gestión</span></li>
+          <li><b>0</b><span>datos sensibles enviados a nubes de terceros</span></li>
         </ul>
       </div>
     </section>
@@ -211,10 +212,29 @@ const nav = [
       <div class="wrap">
         <div class="center rv">
           <h2 id="h-serv">Qué puedo hacer por ti</h2>
-          <p class="sub">Software de salud que se usa, con el dato clínico bajo control.</p>
+          <p class="sub">Tecnología aplicada donde tu equipo pierde tiempo.</p>
         </div>
         <div class="feat">
           <article class="card row-f rv">
+            <div class="vis ember">
+              <div class="mini">
+                <h6>Traslado de paciente <span class="tag ok">sin llamadas</span></h6>
+                <div class="flow">
+                  <div><span class="mono">01</span>Planta pide el traslado</div>
+                  <div><span class="mono">02</span>Se asigna al celador libre</div>
+                  <div><span class="mono">03</span>Aviso en su móvil</div>
+                  <div class="on"><span class="mono">04</span>Hecho, con hora y trazabilidad</div>
+                </div>
+              </div>
+            </div>
+            <div class="txt">
+              <p class="n mono">MEJORA DE PROCESOS</p>
+              <h3>Menos llamadas, menos papel, menos Excel</h3>
+              <p>Ejemplo real: los traslados de pacientes de un hospital pasaron de coordinarse por teléfono a una app con tareas, avisos y datos de cada paso. Presentado en el 30.º Congreso de SADECA.</p>
+              <ul class="chips"><li>Automatización</li><li>Flujos de trabajo</li><li>Trazabilidad</li><li>Integración</li></ul>
+            </div>
+          </article>
+          <article class="card row-f flip rv">
             <div class="vis peach">
               <div class="phone"><div class="scr"><div class="notch"></div><div class="in">
                 <h5>Estudio CARDIO-26</h5><small>Tu cuestionario de hoy</small>
@@ -224,29 +244,29 @@ const nav = [
               </div></div></div>
             </div>
             <div class="txt">
-              <p class="n mono">ESTUDIOS CLÍNICOS</p>
+              <p class="n mono">APPS · ESTUDIOS CLÍNICOS</p>
               <h3>Tu estudio, en el móvil del paciente</h3>
               <p>Apps de seguimiento y ePROs con la imagen de tu estudio, sin pasar por las tiendas de apps.</p>
               <ul class="chips"><li>PWA</li><li>Cuestionarios PROM</li><li>Recordatorios</li><li>Panel del investigador</li></ul>
             </div>
           </article>
-          <article class="card row-f flip rv">
+          <article class="card row-f rv">
             <div class="vis ember">
               <div class="mini">
-                <h6>Asistente clínico <span class="tag ok">local</span></h6>
+                <h6>Asistente interno <span class="tag ok">local</span></h6>
                 <div class="field"><span>Modelo</span>Open source</div>
-                <div class="field"><span>Ubicación</span>Red del hospital</div>
+                <div class="field"><span>Ubicación</span>Tu propia red</div>
                 <div class="field"><span>Datos enviados fuera</span>Ninguno</div>
               </div>
             </div>
             <div class="txt">
               <p class="n mono">IA PRIVADA</p>
-              <h3>IA en tu centro, sin sacar los datos</h3>
+              <h3>IA en tu empresa, sin sacar los datos</h3>
               <p>Resúmenes, clasificación y asistentes que corren en tu servidor o en el navegador.</p>
               <ul class="chips"><li>LLMs open source</li><li>Servidor con GPU</li><li>Gemini Nano</li><li>RGPD</li></ul>
             </div>
           </article>
-          <article class="card row-f rv">
+          <article class="card row-f flip rv">
             <div class="vis peach">
               <div class="mini">
                 <h6>Del problema al uso real <span class="tag new">producto</span></h6>
@@ -258,7 +278,7 @@ const nav = [
             </div>
             <div class="txt">
               <p class="n mono">PRODUCTO DIGITAL</p>
-              <h3>De la idea a algo que el hospital usa</h3>
+              <h3>De la idea a algo que tu equipo usa</h3>
               <p>Productos que se integran con lo que ya tienes y se mantienen durante años.</p>
               <ul class="chips"><li>Arquitectura</li><li>Integración</li><li>Trazabilidad</li><li>Datos para decidir</li></ul>
             </div>
@@ -340,7 +360,7 @@ const nav = [
     <section class="close" id="contacto" aria-labelledby="h-close">
       <div class="wrap">
         <h2 id="h-close">Empecemos<br />por un café</h2>
-        <p class="ghost" aria-hidden="true">salud · datos · IA</p>
+        <p class="ghost" aria-hidden="true">procesos · datos · IA</p>
         <div class="actions">
           <a class="btn dark" href={`mailto:${site.email}`}><span class="mono">@</span> {site.email}</a>
           <a class="btn light" href={site.linkedin} rel="me">LinkedIn <span class="arr">→</span></a>
@@ -442,6 +462,10 @@ const nav = [
 
   /* CIFRAS */
   .proof { padding: 90px 0 30px; }
+  .flow { display: grid; gap: 8px; margin-top: 4px; }
+  .flow div { border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; background: #fffdfa; display: flex; gap: 10px; align-items: center; }
+  .flow div span { color: var(--ink-3); font-size: .78rem; }
+  .flow div.on { border-color: rgba(31,138,76,.35); background: #effaf3; }
   .facts { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
   .facts li { padding: 22px 20px 0 0; }
   .facts b { display: block; font-size: 2.4rem; font-weight: 600; letter-spacing: -.05em; line-height: 1; }
