@@ -1,17 +1,17 @@
 export const cases = [
   {
     slug:'automatizacion-traslados-hospitalarios',
-    label:'Automatización · SADECA',
-    title:'El traslado de todos los pacientes del hospital, desde cualquier zona y sin perseguirlo por teléfono.',
-    heading:'Cómo coordinar traslados hospitalarios sin encadenar llamadas',
-    intro:'En el 30.º Congreso de SADECA presenté la aplicación con la que coordinamos el traslado de todos los pacientes del hospital, desde cualquier zona. Cada traslado deja un registro que el equipo puede consultar.',
+    label:'Digitalización hospitalaria',
+    title:'Todo el flujo del paciente, conectado con los profesionales, en varios hospitales.',
+    heading:'Digitalización hospitalaria: todo el flujo del paciente, en varios hospitales',
+    intro:'Un proyecto de digitalización completa en varios hospitales. Sigue todos los movimientos del paciente, desde cualquier zona, y los conecta con los profesionales que intervienen.',
     sections:[
       ['¿Qué pasa cuando nadie contesta?', 'Una planta, urgencias o cualquier otra zona pide un traslado. Si nadie coge el teléfono, vuelve a llamar. Si cambia el turno, la siguiente persona necesita saber si alguien se ha hecho cargo. La llamada resuelve una conversación, pero deja al siguiente compañero sin esa información.'],
       ['Una solicitud que acompaña a la tarea', 'La aplicación conecta la petición con los sistemas del hospital. Una vez registrada, el equipo puede consultar a quién se asignó y en qué estado se encuentra. Al terminar el traslado queda constancia de quién lo hizo y cuándo.'],
       ['Qué mediría en una empresa', 'Para una empresa que coordina visitas o reparaciones, empezaría por contar las llamadas que solo sirven para preguntar cómo va algo. Después compararía ese número y el tiempo hasta la asignación antes y después de una prueba con un equipo.']
     ],
     link:'https://es.linkedin.com/posts/samuelsalasf_hablamos-de-ia-en-los-hospitales-pero-activity-7536356578459865088-9HlU',
-    source:'Mi publicación sobre SADECA',
+    source:'Más sobre el proyecto en LinkedIn',
     topic:'Automatizar la asignación de tareas'
   },
   {

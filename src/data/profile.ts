@@ -105,10 +105,10 @@ export const projects: Project[] = [
     tags: ['ePRO', 'PWA', 'Seguimiento remoto'],
   },
   {
-    name: 'App de traslados de pacientes',
+    name: 'Digitalización del flujo del paciente',
     kind: 'producto',
-    outcome: 'Todos los pacientes, desde cualquier zona del hospital.',
-    summary: 'Coordina el traslado de todos los pacientes del hospital, desde cualquier zona: tareas coordinadas, trazabilidad y datos, sin llamadas innecesarias. Presentada en el 30.º Congreso de SADECA.',
+    outcome: 'Todos los movimientos del paciente, en varios hospitales.',
+    summary: 'Proyecto de digitalización hospitalaria completa en varios hospitales: sigue todos los movimientos del paciente, desde cualquier zona, y los conecta con los profesionales, con trazabilidad y sin llamadas innecesarias.',
     tags: ['Gestión hospitalaria', 'Procesos'],
   },
   {
