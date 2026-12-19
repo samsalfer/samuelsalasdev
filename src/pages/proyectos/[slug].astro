@@ -24,7 +24,7 @@ const jsonLd={'@context':'https://schema.org','@graph':[
     <a href="/#casos">← Proyectos</a>
     <h1>{project.heading}</h1>
     <p class="lead">{project.intro}</p>
-    <div class="identity author"><img src={profile.avatar} alt="" width="44" height="44"/><div><a href="/#trayectoria">{profile.name}</a><small>Ingeniero de software · Sevilla</small></div></div>
+    <div class="identity author"><img src={profile.avatar} alt="Samuel Salas" width="44" height="44"/><div><a href="/#trayectoria">{profile.name}</a><small>Ingeniero de software · Sevilla</small></div></div>
     {project.sections.map(([question,answer])=><section><h2>{question}</h2><p>{answer}</p></section>)}
     {project.link&&<a href={project.link}>{project.source} ↗</a>}
   </article>
